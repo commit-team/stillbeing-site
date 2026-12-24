@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Delete your Stillbeing account</title>
+    <style>
+      :root {
+        --ink: #05261a;
+        --sub: #4a5f56;
+        --green: #006b3e;
+        --red: #c2412d;
+        --line: rgba(5, 38, 26, 0.1);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(60% 40% at 0% 0%, #b9f5d8 0%, rgba(185, 245, 216, 0) 100%),
+          radial-gradient(55% 35% at 100% 5%, #bfe6ff 0%, rgba(191, 230, 255, 0) 100%), #f7faf8;
+        min-height: 100vh;
+      }
+      main {
+        max-width: 520px;
+        margin: 0 auto;
+        padding: 48px 20px 64px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 30px;
+        line-height: 36px;
+        font-weight: 800;
+        letter-spacing: -0.8px;
+      }
+      h2 {
+        margin: 0 0 8px;
+        font-size: 17px;
+      }
+      p,
+      li {
+        font-size: 16px;
+        line-height: 23px;
+        color: var(--sub);
+      }
+      section {
+        margin-top: 20px;
+        padding: 18px;
+        border-radius: 22px;
+        background: #fff;
+        border: 1px solid rgba(5, 38, 26, 0.06);
+        box-shadow: 0 12px 32px rgba(5, 38, 26, 0.08);
+      }
+      ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+      label {
+        display: block;
+        margin: 4px 0 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--sub);
+      }
+      input {
+        width: 100%;
+        height: 52px;
+        border-radius: 16px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        font: inherit;
+        font-size: 17px;
+        color: var(--ink);
+      }
+      button {
+        margin-top: 14px;
+        width: 100%;
+        height: 56px;
+        border: 0;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 17px;
+        font-weight: 600;
+        color: #fff;
+        background: var(--ink);
+        cursor: pointer;
+      }
+      button.danger {
+        background: var(--red);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .msg {
+        margin: 10px 0 0;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .err {
+        color: var(--red);
+      }
+      .ok {
+        color: var(--green);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      a {
+        color: var(--green);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Delete your Stillbeing account</h1>
+      <p>
+        You can delete your account here without the app. Sign in with the email you use in Stillbeing, then confirm. If you signed in
+        with Google, use your Google email.
+      </p>
+
+      <section>
+        <h2>What gets deleted</h2>
+        <ul>
+          <li>Your account and email address</li>
+          <li>Your name, streak and daily screen time totals</li>
+          <li>The saved copy of your goal, sessions, reminders and settings</li>
+          <li>Your friends, partners, invites and partner alerts</li>
+          <li>Your place in groups, challenges and leagues</li>
+          <li>Your phone's notification address</li>
+        </ul>
+        <p>
+          It is removed from our server straight away and can't be undone. A group that has other members stays, without you. Your
+          app-by-app screen time never leaves your phone: uninstalling Stillbeing removes it.
+        </p>
+      </section>
+
+      <section id="step-email">
+        <h2>1. Sign in</h2>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" maxlength="254" />
+        <button id="send" type="button">Email me a sign-in code</button>
+        <p class="msg" id="email-msg" role="status"></p>
+      </section>
+
+      <section id="step-code" hidden>
+        <h2>2. Enter the code</h2>
+        <p id="code-sub">Check your email. Open the link in it on this device, or type the 6-digit code.</p>
+        <label for="code">Code</label>
+        <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+        <button id="verify" type="button">Sign in</button>
+        <p class="msg" id="code-msg" role="status"></p>
+      </section>
+
+      <section id="step-delete" hidden>
+        <h2>3. Delete the account</h2>
+        <p>Signed in as <strong id="who"></strong>. This deletes everything listed above.</p>
+        <button id="delete" class="danger" type="button">Delete my account</button>
+        <p class="msg" id="delete-msg" role="status"></p>
+      </section>
+
+      <section id="step-done" hidden>
+        <h2>Your account is deleted</h2>
+        <p>Everything listed above is gone from our server. You can uninstall Stillbeing to clear your phone too.</p>
+      </section>
+
+      <p>
+        Can't sign in? Email <a href="mailto:support@loopgoer.com?subject=Delete%20my%20account">support@loopgoer.com</a>
+        from the address you use in Stillbeing, and we'll delete the account for you.
+      </p>
+    </main>
+
+    <script src="supabase.js"></script>
+    <script type="module">
+      const supabase = window.supabase.createClient('https://dobcpvqkfvcbhjfynknc.supabase.co', 'sb_publishable_SA2P_dX_EDL9844eNlBbiA_IRc3f1gl', {
+        auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true },
+      });
+      const $ = (id) => document.getElementById(id);
+      const show = (id) => {
+        for (const s of ['step-email', 'step-code', 'step-delete', 'step-done']) $(s).hidden = s !== id;
+      };
+      const say = (id, text, ok = false) => {
+        $(id).textContent = text;
+        $(id).className = 'msg ' + (ok ? 'ok' : 'err');
+      };
+      const signedIn = (user) => {
+        $('who').textContent = user.email ?? '';
+        show('step-delete');
+      };
+
+      const { data } = await supabase.auth.getSession();
+      if (data.session) signedIn(data.session.user);
+
+      $('send').onclick = async () => {
+        const email = $('email').value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say('email-msg', "That email doesn't look right.");
+        $('send').disabled = true;
+        const { error } = await supabase.auth.signInWithOtp({
+          email,
+          options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname },
+        });
+        $('send').disabled = false;
+        // Same answer whether or not the address has an account, so the page can't be used to check emails.
+        if (error && error.status !== 400 && error.status !== 422) return say('email-msg', "Couldn't send the email. Try again.");
+        show('step-code');
+      };
+
+      $('verify').onclick = async () => {
+        const token = $('code').value.replace(/\D/g, '');
+        if (token.length !== 6) return say('code-msg', 'The code has 6 digits.');
+        $('verify').disabled = true;
+        const { data: out, error } = await supabase.auth.verifyOtp({ email: $('email').value.trim(), token, type: 'email' });
+        $('verify').disabled = false;
+        if (error || !out.user) return say('code-msg', "That code didn't work. Check it, or send a new one.");
+        signedIn(out.user);
+      };
+
+      $('delete').onclick = async () => {
+        if (!confirm('Delete your account and everything saved with it? This cannot be undone.')) return;
+        $('delete').disabled = true;
+        const { error } = await supabase.rpc('delete_my_account');
+        if (error) {
+          $('delete').disabled = false;
+          return say('delete-msg', "Couldn't delete the account. Try again, or email us.");
+        }
+        await supabase.auth.signOut({ scope: 'local' });
+        show('step-done');
+      };
+    </script>
+  </body>
+</html>
