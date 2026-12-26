@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Stillbeing invite</title>
+    <!-- What WhatsApp and other chat apps show under the link. -->
+    <meta property="og:site_name" content="Stillbeing" />
+    <meta property="og:title" content="Stillbeing invite" />
+    <meta property="og:description" content="Tap to open it in the Stillbeing app." />
+    <meta property="og:image" content="https://commit-team.github.io/stillbeing-site/invite/icon.png" />
+    <link rel="icon" href="icon.png" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 24px 20px;
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        color: #05261a;
+        background: #f7faf8;
+      }
+      main {
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+      }
+      img {
+        display: block;
+        width: 88px;
+        height: 88px;
+        margin: 0 auto 20px;
+        border-radius: 22px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 32px;
+        line-height: 38px;
+        letter-spacing: -0.8px;
+      }
+      p {
+        margin: 12px 0 0;
+        font-size: 16px;
+        line-height: 24px;
+      }
+      a {
+        color: inherit;
+      }
+      #open {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 56px;
+        margin-top: 28px;
+        padding: 12px 24px;
+        border-radius: 999px;
+        font-size: 17px;
+        font-weight: 600;
+        text-decoration: none;
+        color: #fff;
+        background: #05261a;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="icon.png" alt="" width="88" height="88" />
+      <h1>Stillbeing</h1>
+      <a id="open" hidden></a>
+      <p id="message"></p>
+      <noscript><p>This is a Stillbeing invite. Turn on JavaScript to open it.</p></noscript>
+    </main>
+    <script>
+      // The invite code is after the "#", so it never leaves the phone: browsers don't send that part
+      // to the website. The code is only passed on to the app, which checks it with the server.
+      const TEXTS = {"en":{"open":"Open Stillbeing","noApp":"Don't have the app yet?","incomplete":"This invite link is not complete. Ask your friend to send it again.","notInstalled":"Install Stillbeing on your phone, then tap the invite link again.","openOnPhone":"This is a Stillbeing invite. Open this link on your phone."},"te":{"open":"Stillbeing తెరవండి","noApp":"App ఇంకా లేదా?","incomplete":"ఈ invite link పూర్తిగా లేదు. మీ friend ని మళ్ళీ పంపమని అడగండి.","notInstalled":"మీ ఫోన్‌లో Stillbeing install చేసి, invite link ని మళ్ళీ తట్టండి.","openOnPhone":"ఇది Stillbeing invite. ఈ link ని మీ ఫోన్‌లో తెరవండి."},"hi":{"open":"Stillbeing खोलें","noApp":"App अभी नहीं है?","incomplete":"यह invite link पूरा नहीं है। अपने friend से इसे फिर से भेजने को कहें।","notInstalled":"अपने फ़ोन पर Stillbeing install करें, फिर invite link पर दोबारा टैप करें।","openOnPhone":"यह Stillbeing invite है। इस link को अपने फ़ोन पर खोलें।"},"kn":{"open":"Stillbeing ತೆರೆಯಿರಿ","noApp":"App ಇನ್ನೂ ಇಲ್ಲವೇ?","incomplete":"ಈ invite link ಪೂರ್ಣವಾಗಿಲ್ಲ. ನಿಮ್ಮ friend ಗೆ ಮತ್ತೆ ಕಳುಹಿಸಲು ಹೇಳಿ.","notInstalled":"ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ Stillbeing install ಮಾಡಿ, ನಂತರ invite link ಅನ್ನು ಮತ್ತೆ ತಟ್ಟಿ.","openOnPhone":"ಇದು Stillbeing invite. ಈ link ಅನ್ನು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ."},"ta":{"open":"Stillbeing ஐத் திறக்கவும்","noApp":"App இன்னும் இல்லையா?","incomplete":"இந்த invite link முழுமையாக இல்லை. உங்கள் friend இடம் மீண்டும் அனுப்பச் சொல்லுங்கள்.","notInstalled":"உங்கள் போனில் Stillbeing ஐ install செய்து, invite link ஐ மீண்டும் தட்டுங்கள்.","openOnPhone":"இது Stillbeing invite. இந்த link ஐ உங்கள் போனில் திறங்கள்."}};
+      const PLAY_STORE_URL = '';
+      const lang = navigator.languages.map((l) => l.split('-')[0].toLowerCase()).find((l) => l in TEXTS) ?? 'en';
+      const text = TEXTS[lang];
+      const openButton = document.getElementById('open');
+      const message = document.getElementById('message');
+      document.documentElement.lang = lang;
+      openButton.textContent = text.open;
+
+      function show() {
+        const code = location.hash.slice(1);
+        const complete = /^[A-Za-z0-9]{8,32}$/.test(code);
+        const android = /Android/i.test(navigator.userAgent);
+        // An iPad calls itself a Mac, but a Mac has no touch screen.
+        const apple = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+        const canOpen = complete && (android || apple);
+        openButton.hidden = !canOpen;
+        if (!canOpen) {
+          message.textContent = complete ? text.openOnPhone : text.incomplete;
+          return;
+        }
+        const install = `${text.noApp} ${text.notInstalled}`;
+        message.textContent = install;
+        if (android && PLAY_STORE_URL) {
+          const store = document.createElement('a');
+          store.href = PLAY_STORE_URL;
+          store.textContent = install;
+          message.replaceChildren(store);
+        }
+        // Opens the app straight away where the browser allows it; the button is there when it doesn't.
+        openButton.href = `stillbeing://invite/${code}`;
+        location.href = openButton.href;
+      }
+      show();
+      // A second invite opened in the same tab changes only the part after the "#".
+      addEventListener('hashchange', show);
+    </script>
+  </body>
+</html>
