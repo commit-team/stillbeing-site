@@ -82,7 +82,10 @@
         <li>
           Your account holds your email, your name, your friends, and your goal, streak and settings, so they come back when you sign in.
         </li>
-        <li>Your daily total screen time is sent only if you turn on "Share daily totals with friends". It is off at first.</li>
+        <li>
+          On Android, your daily total screen time is sent only if you turn on "Share daily totals with friends". It is off at first. On
+          iPhone, screen time is never sent: friends see the time of your focus sessions instead, and only if you turn that on.
+        </li>
         <li>We never collect the websites you visit, your messages, your photos or what you type.</li>
         <li>There are no ads, and we do not sell your data.</li>
       </ul>
@@ -109,7 +112,8 @@
       <p>
         Usage access tells the app how long each app was open, so it can show your screen time and apply your limits. You can turn either
         one off at any time in your phone's settings. On iPhone, the app uses Apple's Screen Time instead, and Apple does not tell us which
-        apps you pick.
+        apps you pick. What Screen Time tells the app, such as your minutes and whether you met your daily goal, stays on your iPhone. We
+        never send it to our server or to anyone else.
       </p>
 
       <h2>What we store on our server</h2>
@@ -145,14 +149,17 @@
             <td>When you use them</td>
           </tr>
           <tr>
-            <td>Your total screen time for each day, whether you met your goal, your points and your streak</td>
+            <td>
+              On Android: your total screen time for each day, whether you met your goal, your points and your streak. On iPhone: the
+              minutes of the focus sessions you finished each day, your points from them, and how many days in a row you finished one
+            </td>
             <td>To show friends and groups your progress, and for leagues</td>
             <td>Only while sharing is on. Turning it on also sends up to the last 7 days</td>
           </tr>
           <tr>
             <td>
-              A copy of your setup: your goal and setup answers, your streak, the names and times of your sessions, exam dates, reminders
-              and settings. Never which apps
+              A copy of your setup: your goal and setup answers, your streak (on iPhone, only the one from focus sessions), the names and
+              times of your sessions, exam dates, reminders and settings. Never which apps
             </td>
             <td>So everything comes back when you sign in again or change phones</td>
             <td>When you have finished setup, and when something changes</td>
@@ -213,12 +220,13 @@
       <h2>Who can see what</h2>
       <ul>
         <li>
-          <strong>Friends and group members</strong> see your name. While sharing is on, they also see your streak and screen time.
-          "Invisible to friends" hides the screen time.
+          <strong>Friends and group members</strong> see your name. While sharing is on, they also see your streak and screen time, or your
+          focus time if you use an iPhone. "Invisible to friends" hides the time.
         </li>
         <li>
           <strong>Partners</strong> you pick get an alert with your name when you miss your daily goal. It never says how long you were on
-          your phone or which apps you used. This works even when sharing is off. Remove the partner to stop it.
+          your phone or which apps you used. This works even when sharing is off. Remove the partner to stop it. An iPhone does not send
+          these alerts.
         </li>
         <li>
           <strong>Leagues</strong> show your name and weekly points to other people in the same league, including people you don't know,
