@@ -1,6 +1,6 @@
-/* global Image */
+/* global Image, performance, setTimeout */
 // What the phones show: 32 screens of a made-up social feed. No real apps, people or brands.
-import { drawing } from './lib/engine.js';
+import { drawing, small } from './lib/engine.js';
 
 const W = 256;
 const H = 512;
@@ -1033,24 +1033,31 @@ const FEED = [
   ['game', 'live'],
 ];
 
-/** All 32 screens in one picture, 8 across and 4 down. */
-export function feedPicture(renderer) {
-  return drawing(
-    W * 8,
-    H * 4,
-    (g) => {
-      FEED.forEach(([shot, kind, words], n) => {
-        g.save();
-        g.translate((n % 8) * W, Math.floor(n / 8) * H);
-        g.beginPath();
-        g.rect(0, 0, W, H);
-        g.clip();
-        KINDS[kind](g, shoot(shot), n, words);
-        // The camera in the glass.
-        box(g, 98, 12, 60, 17, 8.5, '#05060a');
-        g.restore();
-      });
-    },
-    renderer,
-  );
+const pause = () => new Promise((done) => setTimeout(done));
+
+/** All 32 screens in one picture, 8 across and 4 down. Drawn a few at a time, so that the page never stops answering. */
+export async function feedPicture(renderer) {
+  // On a phone they are shown smaller, so less is enough.
+  const k = small.matches ? 0.75 : 1;
+  let g;
+  const map = drawing(W * 8 * k, H * 4 * k, (ctx) => (g = ctx), renderer);
+  let since = performance.now();
+  for (const [n, [shot, kind, words]] of FEED.entries()) {
+    g.save();
+    g.scale(k, k);
+    g.translate((n % 8) * W, Math.floor(n / 8) * H);
+    g.beginPath();
+    g.rect(0, 0, W, H);
+    g.clip();
+    KINDS[kind](g, shoot(shot), n, words);
+    // The camera in the glass.
+    box(g, 98, 12, 60, 17, 8.5, '#05060a');
+    g.restore();
+    if (performance.now() - since > 10) {
+      await pause();
+      since = performance.now();
+    }
+  }
+  map.needsUpdate = true;
+  return map;
 }

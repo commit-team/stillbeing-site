@@ -1,7 +1,7 @@
-/* global addEventListener, console, document, window */
+/* global addEventListener, clearTimeout, console, document, innerHeight, performance, ResizeObserver, scrollY, setTimeout, window */
 // One crowd of phones. It storms at the top of the page and lies still at the end; every section is another way they stand.
 import * as THREE from './lib/three.js';
-import { chapterAt, clamp, createEngine, drawing, mix, roomLight, slab, small, smooth } from './lib/engine.js';
+import { chapterAt, clamp, createEngine, drawing, mix, roomLight, slab, small, smooth, stacked } from './lib/engine.js';
 import { feedPicture, loadPhotos } from './feed.js';
 
 const TAU = Math.PI * 2;
@@ -25,7 +25,10 @@ const SKIES = [
 ].map((l) => l.map((c) => new THREE.Color(c)));
 const meta = document.querySelector('meta[name=theme-color]');
 const blend = new THREE.Color();
+const sky = document.getElementById('sky');
+const head = document.querySelector('header');
 let painted = '';
+let barLater = 0;
 function paintSky(p, last) {
   const i = Math.min(last - 1, Math.floor(p));
   const [top, mid, low] = SKIES[i].map(
@@ -37,12 +40,20 @@ function paintSky(p, last) {
   );
   if (top + mid + low === painted) return;
   painted = top + mid + low;
-  const { style, classList } = document.documentElement;
-  style.setProperty('--bg', top);
-  style.setProperty('--mid', mid);
-  style.setProperty('--low', low);
-  classList.toggle('deep', p < 0.45);
-  meta.content = top;
+  // Only where the colours are used: on the whole page, every element would be looked at again in every frame.
+  for (const [name, color] of [
+    ['--bg', top],
+    ['--mid', mid],
+    ['--low', low],
+  ])
+    sky.style.setProperty(name, color);
+  head.style.setProperty('--bg', top);
+  const page = document.documentElement;
+  const deep = p < 0.45;
+  if (deep !== page.classList.contains('deep')) page.classList.toggle('deep', deep);
+  // The browser's own bar, and what shows when the page is pulled past its end, follow when it rests.
+  clearTimeout(barLater);
+  barLater = setTimeout(() => (meta.content = page.style.backgroundColor = top), 120);
 }
 const N = small.matches ? 132 : 208;
 const sections = [...document.querySelectorAll('main > section')];
@@ -63,6 +74,22 @@ const RUNS = APPS.reduce((runs, i) => {
   else runs.push([i, i]);
   return runs;
 }, []);
+/** Where the sections are on the page. Measured only when the page changes its size: asking in every frame is slow. */
+let middles = [];
+let ends = [];
+let high = 0;
+const crossing = [...new Set(APPS.flatMap((i) => [i - 1, i]))].map((i) => sections[i].firstElementChild);
+const measure = () => {
+  high = innerHeight;
+  const from = scrollY;
+  middles = sections.map((s) => {
+    const b = s.getBoundingClientRect();
+    return b.top + b.height / 2 + from;
+  });
+  ends = crossing.map((el) => el.getBoundingClientRect().bottom + from);
+};
+const chapter = (from = scrollY) => chapterAt(middles, from + high / 2, 0.2);
+
 const LEAGUE = APPS.at(-1);
 const STAIR = LEAGUE - 2;
 /** An example group: name and minutes a day. Each phone in a stack is 4 of them. */
@@ -90,14 +117,14 @@ const whirl = (shut) => (i, t) => {
 const WAYS = [
   // The storm: they rush up around you.
   (i, t) => {
-    const high = small.matches ? 10 : 17;
-    const q = (((i / N) * high * 3 + t * (2.1 + chance(i, 1) * 1.3)) % high) / high;
+    const tall = stacked.matches ? 10 : 17;
+    const q = (((i / N) * tall * 3 + t * (2.1 + chance(i, 1) * 1.3)) % tall) / tall;
     const a = i * 2.399 + t * 0.35 + q * 2.6;
     const r = 1.3 + chance(i, 2) * 2.7;
-    const s = (0.62 + chance(i, 3) * 0.42) * smooth(0, 0.12, q) * (1 - smooth(0.84, 1, q)) * (small.matches && i > 84 ? 0 : 1);
+    const s = (0.62 + chance(i, 3) * 0.42) * smooth(0, 0.12, q) * (1 - smooth(0.84, 1, q)) * (stacked.matches && i > 84 ? 0 : 1);
     put(
       Math.sin(a) * r,
-      (q - 0.5) * high,
+      (q - 0.5) * tall,
       Math.cos(a) * r,
       0.25 * Math.sin(t + i),
       Math.sin(t * 0.8 + i * 1.3) * 0.95,
@@ -311,7 +338,10 @@ function appPhone(renderer) {
   const pane = new THREE.ShapeGeometry(round(1, tall, 0.115), 12);
   const uv = pane.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + 0.5, uv.getY(i) / tall + 0.5);
-  const look = new THREE.MeshBasicMaterial({ color: '#0E3B2A', toneMapped: false });
+  // A plain dark picture until the real one is here, so that nothing has to be prepared again.
+  const plain = (color) => drawing(4, 4, (g) => ((g.fillStyle = color), g.fillRect(0, 0, 4, 4)));
+  const off = plain('#0E3B2A');
+  const look = new THREE.MeshBasicMaterial({ map: off, toneMapped: false });
   const screen = new THREE.Mesh(pane, look);
   screen.position.z = 0.0565;
   // Only what the glass reflects.
@@ -343,7 +373,7 @@ function appPhone(renderer) {
   const figure = document.querySelector('#mark g').innerHTML.replaceAll('#006B3E', '#D9F7E8');
   const logo = new THREE.Mesh(
     new THREE.PlaneGeometry(0.42, 0.42).rotateY(Math.PI),
-    new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, visible: false }),
+    new THREE.MeshBasicMaterial({ map: plain('rgba(0,0,0,0)'), transparent: true, depthWrite: false, toneMapped: false }),
   );
   logo.position.set(0, -0.08, -0.0565);
   phone.add(logo);
@@ -360,8 +390,6 @@ function appPhone(renderer) {
         (map) => {
           map.colorSpace = THREE.SRGBColorSpace;
           logo.material.map = map;
-          logo.material.visible = true;
-          logo.material.needsUpdate = true;
           wake();
         },
       );
@@ -376,11 +404,7 @@ function appPhone(renderer) {
       );
     },
     show(i) {
-      const map = pictures[i] ?? null;
-      if (look.map === map) return;
-      look.map = map;
-      look.color.set(map ? '#ffffff' : '#0E3B2A');
-      look.needsUpdate = true;
+      look.map = pictures[i] ?? off;
     },
   };
 }
@@ -416,8 +440,7 @@ function round(wide, high, q) {
   return s;
 }
 
-function build(engine) {
-  const { renderer } = engine;
+function build(renderer, feed, wake) {
   const scene = new THREE.Scene();
   scene.environment = roomLight(
     renderer,
@@ -461,9 +484,6 @@ function build(engine) {
   cells.setUsage(THREE.DynamicDrawUsage);
   glass.setAttribute('cell', cells);
   const dark = { value: new THREE.Color('#0E3B2A') };
-  const feed = feedPicture(renderer);
-  // Again once the page's own letters and the photos are here.
-  Promise.all([document.fonts.load('700 20px Instrument'), loadPhotos()]).then(() => (feed.redraw(), engine.wake()));
   const screenLook = new THREE.MeshStandardMaterial({ map: feed, roughness: 0.25, envMapIntensity: 0.5 });
   // Each phone shows its own part of the picture, and its screen can go off.
   screenLook.onBeforeCompile = (s) => {
@@ -552,12 +572,6 @@ function build(engine) {
     }),
   );
   crowd.add(alert);
-  document.fonts
-    .load('400 20px Instrument')
-    .then(() => document.fonts.load('700 20px Instrument'))
-    .then(() => ([...names, alert].forEach((n) => n.material.map.redraw()), engine.wake()));
-
-  const crossing = [...new Set(APPS.flatMap((i) => [i - 1, i]))].map((i) => sections[i]).map((s) => s.firstElementChild);
   const star = appPhone(renderer);
   scene.add(star.phone);
 
@@ -572,28 +586,29 @@ function build(engine) {
   const pale = new THREE.Color('#ffffff');
   const inkGlass = new THREE.Color('#0E3B2A');
   const line = document.querySelector('#line path');
+  const shownAt = [];
   let p = -1;
 
   return {
-    el: document.body.appendChild(
-      Object.assign(document.createElement('div'), { style: 'position:fixed;inset:0;pointer-events:none;visibility:hidden' }),
-    ),
     scene,
     cam,
-    exposure: 1,
     fit(vw, vh) {
+      cam.aspect = vw / vh;
       // Ten units from top to bottom, and never less than what a formation needs across on a computer.
-      const tall = vw <= 820 ? 10 : Math.max(9.6, 15.4 / (vw / vh));
+      const tall = stacked.matches ? 10 : Math.max(9.6, 15.4 / (vw / vh));
       cam.position.set(0, 0, tall / 2 / Math.tan((16 * Math.PI) / 180));
+      cam.updateProjectionMatrix();
     },
-    update({ dt, t, still, w: vw, h: vh }) {
-      const goal = chapterAt(sections, 0.2);
+    update({ dt, t, still }) {
+      // Asked once, before anything is changed: later in the frame the browser would have to work it all out again.
+      const scrolled = scrollY;
+      const goal = chapter(scrolled);
       p = p < 0 ? goal : still ? Math.round(goal) : p + (goal - p) * (1 - Math.exp(-dt * 6));
       const from = Math.min(LAST - 1, Math.floor(p));
       const k = p - from;
       const quiet = p / LAST;
-      const now = still ? 1.5 : t;
-      const phone = vw <= 820 ? 1 : 0;
+      const now = still ? 0 : t;
+      const phone = stacked.matches ? 1 : 0;
 
       paintSky(p, LAST);
       // Near the end the phones lose their colour too.
@@ -607,7 +622,7 @@ function build(engine) {
       last.scale.setScalar(1.6 * smooth(LAST - 0.2, LAST - 0.01, p) || 0.001);
 
       // The big phone rises into the middle of them, shows the app, and leaves.
-      if (p > APPS[0] - 1.6) star.load(engine.wake);
+      if (p > APPS[0] - 1.6) star.load(wake);
       const [start, end] = RUNS.find((run) => p < run[1] + 0.7) ?? RUNS.at(-1);
       const here = smooth(start - 0.65, start, p) * (1 - smooth(end + 0.1, end + 0.65, p));
       star.phone.visible = here > 0.001;
@@ -636,7 +651,10 @@ function build(engine) {
       });
 
       // On a phone the words leave before they cross it.
-      for (const el of crossing) el.style.opacity = phone ? smooth(0.6, 0.8, el.getBoundingClientRect().bottom / vh) : 1;
+      crossing.forEach((el, n) => {
+        const seen = phone ? smooth(0.6, 0.8, (ends[n] - scrolled) / high).toFixed(2) : '1.00';
+        if (seen !== shownAt[n]) el.style.opacity = shownAt[n] = seen;
+      });
 
       const a = PLACES[from][phone];
       const b = PLACES[from + 1][phone];
@@ -686,25 +704,43 @@ function build(engine) {
       // The line in the header: noise at the top, flat at the end.
       const loud = Math.pow(1 - clamp(quiet), 1.4) * 17;
       let d = '';
-      for (let i = 0; i <= 120; i++) {
+      for (let i = 0; i <= 120; i += small.matches ? 2 : 1) {
         const x = i * 5;
         const v = Math.sin(i * 0.9 + now * 7) * 0.5 + Math.sin(i * 2.3 - now * 11) * 0.32 + Math.sin(i * 0.23 + now * 2) * 0.4;
         d += `${i ? 'L' : 'M'}${x} ${(20 + v * loud * Math.sin((i / 120) * Math.PI)).toFixed(1)}`;
       }
       line.setAttribute('d', d);
+      // Not there yet: go on, also when only scrolling moves things.
+      return Math.abs(goal - p) > 0.002;
     },
   };
 }
 
-try {
-  const engine = createEngine(document.getElementById('gl'));
-  engine.add(build(engine));
+measure();
+addEventListener('resize', measure);
+new ResizeObserver(measure).observe(document.body);
+document.fonts.ready.then(measure);
+
+/** The letters and photos the scene is drawn with, but never longer than this: then it goes on without them. */
+const inTime = (ms, ...all) => Promise.race([Promise.allSettled(all), new Promise((done) => setTimeout(done, ms))]);
+
+async function show() {
+  const canvas = document.getElementById('gl');
+  const view = {};
+  const engine = createEngine(canvas, view);
+  await inTime(4000, document.fonts.load('400 20px Instrument'), document.fonts.load('700 20px Instrument'), loadPhotos());
+  Object.assign(view, build(engine.renderer, await feedPicture(engine.renderer), engine.wake));
+  await engine.start();
+  // The picture in the first section looks the same as this first moment, so nobody sees the change.
   document.documentElement.classList.add('live');
+  performance.mark('shown');
   window.stage = engine;
-} catch (err) {
-  // No 3D on this device: the words and the colours still tell the story.
+}
+
+show().catch((err) => {
+  // No 3D on this device: the words, the pictures and the colours still tell the story.
   console.warn(err);
-  const paint = () => paintSky(chapterAt(sections, 0.2), LAST);
+  const paint = () => paintSky(chapter(), LAST);
   addEventListener('scroll', paint, { passive: true });
   paint();
-}
+});
