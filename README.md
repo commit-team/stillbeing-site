@@ -1,7 +1,6 @@
 # Stillbeing web pages
 
 The home page, the privacy policy, the terms and the account deletion page of the Stillbeing app.
+These files are built from the app's own repository; change them there, not here.
 
-The home page is `index.html` with `style.css`, `main.js`, `feed.js`, `join.js`, `lib/`, `img/` and `fonts/`.
-The pages in `privacy/`, `terms/`, `delete-account/` and `invite/` are built from the app's own repository;
-change them there, not here. Do not copy that build's `index.html` over the home page.
+Copyright (c) 2026 Commit Ventures LLC. All rights reserved. This is not open source: see [LICENSE](LICENSE).

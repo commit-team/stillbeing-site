@@ -1,0 +1,13 @@
+Copyright (c) 2026 Commit Ventures LLC. All rights reserved.
+
+This is not open source. You can see these files because they are a website; that gives you no right to use them.
+Without written permission from Commit Ventures LLC you may not copy, change, publish or sell the texts, designs,
+pictures, logo or code here, or build another product or website from them. The name and the logo of the app are not
+yours to use either.
+
+These parts belong to others and keep their own licences:
+- lib/three.js (lib/three.LICENSE)
+- the fonts in fonts/ (the licence files next to them)
+- delete-account/supabase.js (delete-account/supabase-LICENSE.txt)
+
+To ask for permission: support@loopgoer.com
