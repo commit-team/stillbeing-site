@@ -1,1 +1,197 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Stillbeing</title><meta http-equiv="refresh" content="0; url=privacy/"></head><body><a href="privacy/">Stillbeing privacy policy</a></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stillbeing: the feed never stops, you can</title>
+<meta name="description" content="Stillbeing blocks the apps that take your time, for as long as you say. Coming soon to Android and iPhone.">
+<meta name="theme-color" content="#006B3E">
+<link rel="icon" href="img/favicon.png">
+<link rel="preload" href="fonts/boldonse.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+<script type="module" src="join.js"></script>
+</head>
+<body>
+<a class="skip" href="#pick">Skip to content</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tile" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#D9F7E8"/></linearGradient><symbol id="mark" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="url(#tile)"/><g transform="translate(92 101) scale(.82)"><circle cx="512" cy="272" r="98" fill="#006B3E"/><path fill="#006B3E" d="M512 404C626 404 676 446 702 540C717.2 594.7 739.3 642.4 774.4 683.3C734.6 671.8 692.9 669.5 651.6 674.2C636.7 635.3 624.3 595.2 614 556L596.3 684.4C567.4 691.7 539 702 512 714.2C485 702 456.6 691.7 427.7 684.4L410 556C399.7 595.2 387.3 635.3 372.4 674.2C331.1 669.5 289.4 671.8 249.6 683.3C284.7 642.4 306.8 594.7 322 540C348 446 398 404 512 404ZM535.9 725.6C611.6 694.3 696.5 679.9 774 704C848 726 892 746 892 786C892 826.6 853.1 853.1 783.6 858.8C789.1 848.6 789.3 836.6 784.1 825.8C779.1 815.7 769 806 752.2 802.4C712.9 794.6 676.4 784.4 640.5 771.4C605.5 758.8 571.1 743.6 535.9 725.6ZM250 704C340 676 440 700 524 742C598 780 668 806 748 822C776 828 774 860 744 860L270 860C182 860 132 832 132 786C132 746 176 726 250 704Z"/><circle cx="512" cy="802" r="27" fill="#FF4D5E"/><circle cx="512" cy="676" r="27" fill="#FF8A3D"/><circle cx="512" cy="598" r="27" fill="#FFD23F"/><circle cx="512" cy="520" r="27" fill="#4BE38A"/><circle cx="512" cy="442" r="27" fill="#3FC8F5"/><circle cx="512" cy="272" r="27" fill="#6C7CFF"/><circle cx="512" cy="126" r="27" fill="#C77DFF"/></g></symbol></defs></svg>
+<header>
+  <a class="brand" href="#top" aria-label="Stillbeing"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="word" aria-hidden="true">st<i class="a">ı</i>llbe<i class="b">ı</i>ng</span></a>
+  <svg id="line" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" d="M0 20H600"/></svg>
+  <a class="tell" href="#join">Get notified</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <h1>The feed never stops. You can.</h1>
+      <p>Stillbeing blocks the apps that take your time, for as long as you say. Scroll down and feel this page go quiet.</p>
+      <a class="soon" href="#join">Tell me when it's ready</a>
+      <p class="note">Coming soon to Android and iPhone</p>
+    </div>
+  </section>
+
+  <section id="pick" class="right">
+    <div>
+      <h2>Pick the loud ones</h2>
+      <p>Tick the apps that take your time. Those get blocked, and the rest of your phone stays as it is.</p>
+      <p>Phone calls always work. Nothing is blocked until you start a session.</p>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <h2>Give them hours</h2>
+      <p>Start a session now, for 15 minutes to 3 hours. Or set the times once and it starts by itself.</p>
+      <dl>
+        <div><dt>Study time</dt><dd>6 to 9 PM</dd></div>
+        <div><dt>Family dinner time</dt><dd>8 to 9 PM</dd></div>
+        <div><dt>Wind down</dt><dd>10:30 PM to 7 AM</dd></div>
+        <div><dt>Exam mode</dt><dd>Stricter 2 weeks before</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="app">
+    <div>
+      <h2>One tap to start</h2>
+      <p>Press <b>Block now</b> and your apps are shut. The clock around it shades the hours you blocked today.</p>
+      <img src="img/app/home.jpg" alt="Stillbeing's Home screen, with a round Block now button" width="720" height="1408" loading="lazy">
+    </div>
+  </section>
+
+  <section class="app">
+    <div>
+      <h2>Then it steps in</h2>
+      <p>Open a blocked app and you see this instead. Close it, and get on with your day.</p>
+      <p class="note">Shown on Android. On iPhone the block screen looks different.</p>
+      <img src="img/app/blocked.jpg" alt="A screen that says YouTube is blocked, with a Close YouTube button" width="720" height="1408" loading="lazy">
+    </div>
+  </section>
+
+  <section class="app">
+    <div>
+      <h2>Your hour, counting down</h2>
+      <p>Home shows how much time is left. Everything opens again when it ends.</p>
+      <img src="img/app/running.jpg" alt="Home while blocking is on, with 57 minutes and 7 seconds left" width="720" height="1408" loading="lazy">
+    </div>
+  </section>
+
+  <section class="right">
+    <div>
+      <h2>Soft asks. Beast mode holds.</h2>
+      <p><b>Soft</b> makes you wait 10 seconds, then asks if you still want to. On Android the wait grows each time you open the same app that day.</p>
+      <p><b>Beast mode</b> keeps blocked apps shut until the timer ends. No giving up. Phone calls still work.</p>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <p class="tag">Android only</p>
+      <h2>Cut the loop, keep the app</h2>
+      <p>Block Instagram Reels or YouTube Shorts. Messages, search and your own posts keep working. TikTok is all feed, so the whole app is blocked.</p>
+      <p>A counter can show how many short videos you swiped past today. It never sees which ones.</p>
+    </div>
+  </section>
+
+  <section class="right">
+    <div>
+      <h2>One session a day adds up</h2>
+      <p>Finish a session and the day joins your streak. Sessions that block 5 or more apps earn XP and take you through seven levels.</p>
+      <ul class="won" aria-label="Some of the 30 trophies">
+        <li><img src="img/small-first.webp" alt="" width="132" height="132">Battle Cry</li>
+        <li><img src="img/small-d7.webp" alt="" width="132" height="132">First Flame</li>
+        <li><img src="img/small-t100.webp" alt="" width="132" height="132">Infinity</li>
+        <li><img src="img/small-beast25.webp" alt="" width="132" height="132">Bengal Tiger</li>
+        <li><img src="img/small-gold.webp" alt="" width="132" height="132">Golden Crown</li>
+      </ul>
+      <p>There are 30 trophies to win. You can add a daily screen time goal too.</p>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <h2>See who is scrolling less</h2>
+      <p>Make a group with friends or family and compare. You see each person's average a day this week, and less is better.</p>
+      <p>Share your time only if you want to, and hide it when you like. Nobody sees which apps you use. iPhones share focus time instead.</p>
+      <ul class="board" aria-label="An example group, average a day this week">
+        <li><b>Asha</b> 52m</li>
+        <li><b>Ravi</b> 1h 04m</li>
+        <li><b>You</b> 1h 20m</li>
+        <li><b>Meena</b> 1h 56m</li>
+        <li><b>Kiran</b> 2h 40m</li>
+      </ul>
+      <p class="note">Example names and times.</p>
+    </div>
+  </section>
+
+  <section class="app right">
+    <div>
+      <h2>Climb the league</h2>
+      <p>Each session you finish with 5 or more apps blocked earns XP. When the week ends, the top of your league moves up.</p>
+      <p>Others see your name, character and XP, never your screen time. You can hide yourself.</p>
+      <p class="note">Example names and points.</p>
+      <img src="img/app/league.jpg" alt="The Gold league in Stillbeing, with the first three people on a podium" width="720" height="1408" loading="lazy">
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <p class="tag">Android only</p>
+      <h2>Someone in your corner</h2>
+      <p>Pick a friend as your partner. If you miss your daily goal, they get one alert and can check on you.</p>
+      <p>It never says how long you were on your phone, or in which apps.</p>
+    </div>
+  </section>
+
+  <section class="right">
+    <div>
+      <h2>Go quiet together</h2>
+      <p>Start a group session for dinner, study or a night out. Everyone blocks their own apps for the same time.</p>
+      <p>You all see who is still in and who left, and nothing else.</p>
+      <ul class="faces" aria-label="Characters you can pick as your picture">
+        <li><img src="img/face-knight.webp" alt="" width="64" height="64">Knight</li>
+        <li><img src="img/face-ninja.webp" alt="" width="64" height="64">Ninja</li>
+        <li><img src="img/face-mage.webp" alt="" width="64" height="64">Mage</li>
+        <li><img src="img/face-yogi.webp" alt="" width="64" height="64">Yogi</li>
+        <li><img src="img/face-raja.webp" alt="" width="64" height="64">Raja</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <h2>It stays with you</h2>
+      <p>Which apps you use, for how long, and which you block stays on your phone.</p>
+      <p>We never collect the websites you visit, your messages, your photos or what you type. No ads, and we do not sell your data.</p>
+      <p>Your account keeps your goal, streak, XP, trophies and settings, so they come back on a new phone. Delete it any time.</p>
+    </div>
+  </section>
+
+  <section class="last">
+    <div>
+      <svg class="mark big" aria-hidden="true"><use href="#mark"/></svg>
+      <h2>Now put it down.</h2>
+      <p>Coming soon to Android and iPhone, in English, <span lang="hi">हिन्दी</span>, <span lang="te">తెలుగు</span>, <span lang="kn">ಕನ್ನಡ</span> and <span lang="ta">தமிழ்</span>.</p>
+      <!-- data-url and data-key: the server's address and its public key. The key is made to be public: it can only do what the database allows. -->
+      <form id="join" action="mailto:support@loopgoer.com?subject=Tell%20me%20when%20Stillbeing%20is%20ready" method="post" enctype="text/plain" data-url="https://dobcpvqkfvcbhjfynknc.supabase.co" data-key="sb_publishable_SA2P_dX_EDL9844eNlBbiA_IRc3f1gl">
+        <label for="email">Get one email when it's ready</label>
+        <div class="row">
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" maxlength="254" required aria-describedby="said">
+          <button class="soon">Tell me</button>
+        </div>
+        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="note">Only for this. To be taken off the list, write to support@loopgoer.com.</p>
+        <p id="said" role="status" tabindex="-1"></p>
+      </form>
+    </div>
+    <footer>
+      <span>© 2026 Commit Ventures LLC</span>
+      <nav aria-label="Legal"><a href="https://commit-team.github.io/stillbeing-site/privacy/">Privacy policy</a><a href="https://commit-team.github.io/stillbeing-site/terms/">Terms</a><a href="https://commit-team.github.io/stillbeing-site/delete-account/">Delete account</a><a href="mailto:support@loopgoer.com">support@loopgoer.com</a></nav>
+    </footer>
+  </section>
+</main>
+</body>
+</html>
