@@ -3,12 +3,14 @@
 import * as THREE from './lib/three.js';
 import { chapterAt, clamp, createEngine, drawing, mix, roomLight, slab, small, smooth, stacked } from './lib/engine.js';
 import { feedPicture, loadPhotos } from './feed.js';
+import { onPick, picked } from './sums.js';
 
 const TAU = Math.PI * 2;
 /** The app's greens, from its Home screen to its quiet white: top, middle and foot of the screen for each section. */
 const SKIES = [
   ['#006B3E', '#00824C', '#4CCB92'],
   ['#35CC88', '#5AD89E', '#8FE8BE'],
+  ['#6FD873', '#8AE28C', '#B0EFB6'],
   ['#9BE15D', '#ADE879', '#C8F29F'],
   ['#7FDDA3', '#98E5B4', '#BDF0CF'],
   ['#A5EDC4', '#B6F1CF', '#CEF7E0'],
@@ -20,7 +22,9 @@ const SKIES = [
   ['#A9EBCB', '#BDF1D7', '#D6F8E7'],
   ['#D0F0C0', '#DCF5CF', '#E9F9E0'],
   ['#C6F4DD', '#D3F7E5', '#E2FAED'],
+  ['#D6F2DC', '#DFF5E4', '#E9F8EC'],
   ['#DDF3E7', '#E4F6EC', '#ECF8F1'],
+  ['#E2F2E9', '#E7F5ED', '#EDF7F1'],
   ['#E6F1EB', '#E9F3ED', '#EEF5F1'],
 ].map((l) => l.map((c) => new THREE.Color(c)));
 const meta = document.querySelector('meta[name=theme-color]');
@@ -104,6 +108,10 @@ const standing = (n) => (n - (GROUP.length - 1) / 2) * 1.14;
 const FLOOR = -2.3;
 const THICK = 0.102;
 
+/** The week of the two sliders, on its way to what was picked. Each phone is an hour, each row a day. */
+const week = { ...picked };
+const DAY = 0.96;
+
 /* Every way the phones can stand. Each writes place, turn, size and whether the screen is on into `o`. */
 const o = { x: 0, y: 0, z: 0, a: 0, b: 0, c: 0, s: 1, on: 1 };
 const put = (x, y, z, a, b, c, s, on) => Object.assign(o, { x, y, z, a, b, c, s, on });
@@ -131,6 +139,23 @@ const WAYS = [
       Math.sin(i * 4.1 + t * 0.7) * 0.5,
       s,
       1,
+    );
+  },
+  // A week of hours: the ones you get back go dark and step away.
+  (i, t) => {
+    const day = i % 7;
+    const hour = Math.floor(i / 7);
+    const there = clamp(week.now - hour);
+    const lit = clamp(week.goal - hour);
+    put(
+      (hour - (week.now - 1) / 2) * 0.56,
+      (3 - day) * DAY,
+      lit ? Math.sin(t * 1.1 + hour * 0.6 + day * 0.8) * 0.06 : 0,
+      0,
+      (1 - lit) * -0.5,
+      0,
+      0.44 * there,
+      lit,
     );
   },
   // A wall; the picked ones step out and go dark.
@@ -244,15 +269,38 @@ const WAYS = [
     const s = 0.82;
     put(Math.sin(a) * r, -1.45 + Math.sin(t * 0.5 + a * 2) * 0.012, Math.cos(a) * r, 0, a + Math.PI, 0, j > 5 ? 0 : s, j === 0 ? 0.85 : 0);
   },
+  // A feed with an end: it runs down, turns onto the table and goes dark.
+  (i) => {
+    const wide = 3;
+    const row = Math.floor(i / wide);
+    const rows = Math.ceil(N / wide);
+    const bend = 1.6;
+    const long = row * 0.31;
+    const drop = 6.4;
+    const a = clamp((long - drop) / (bend * (Math.PI / 2))) * (Math.PI / 2);
+    const out = Math.max(0, long - drop - bend * (Math.PI / 2));
+    put(
+      ((i % wide) - 1) * 0.66,
+      FLOOR + 0.05 + (long < drop ? bend + drop - long : bend * (1 - Math.sin(a))),
+      bend * (1 - Math.cos(a)) + out - 1.6,
+      -a,
+      0,
+      0,
+      row % 4 ? 0 : 0.6,
+      1 - smooth(rows * 0.35, rows * 0.6, row),
+    );
+  },
   // Laid flat in rows, dark.
-  (i, t) => {
+  ...[0, 1].map((far) => (i, t) => {
     const wide = N > 150 ? 16 : 12;
     const col = i % wide;
     const row = Math.floor(i / wide);
     const x = (col - (wide - 1) / 2) * 0.62;
     const z = (row - (Math.ceil(N / wide) - 1) / 2) * 1.14;
-    put(x, -2.25 + Math.sin(Math.hypot(x, z) * 1.1 - t * 0.5) * 0.02, z, Math.PI / 2, 0, 0, 0.52, 0);
-  },
+    // One by one they are put away.
+    const kept = far && (col + row * 2) % 5 ? 0 : 0.52;
+    put(x, -2.25 + Math.sin(Math.hypot(x, z) * 1.1 - t * 0.5) * 0.02, z, Math.PI / 2, 0, 0, kept, 0);
+  }),
   // One phone, face down.
   (i) => put(0, -2.2, 0, Math.PI / 2, 0, 0.32, i === 0 ? 1.6 : 0, 0),
 ];
@@ -261,6 +309,10 @@ const PLACES = [
   [
     [4.7, 0, 0.1, 0, 1],
     [0.1, -3.75, 0.1, 0, 0.8],
+  ],
+  [
+    [4, 0, 0.06, -0.3, 0.98],
+    [0.15, 2.35, 0.06, -0.2, 0.56],
   ],
   [
     [-4.3, -0.4, 0.08, 0.5, 0.72],
@@ -311,8 +363,16 @@ const PLACES = [
     [0, 3.3, 0.5, 0.3, 0.6],
   ],
   [
-    [4.3, 0.9, 0.72, -0.34, 0.64],
+    [4.1, -1.6, 0.3, -0.5, 0.9],
+    [0, 2.5, 0.3, -0.5, 0.48],
+  ],
+  [
+    [-4.3, 0.9, 0.72, 0.34, 0.64],
     [0, 3.1, 0.8, 0.4, 0.4],
+  ],
+  [
+    [4.3, 0.9, 0.72, -0.34, 0.64],
+    [0, 3.5, 0.8, -0.2, 0.4],
   ],
   [
     [0, -1.95, 0.85, 0, 0.68],
@@ -572,6 +632,27 @@ function build(renderer, feed, wake) {
     }),
   );
   crowd.add(alert);
+  // The days, beside the week of hours.
+  const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  const daysLook = new THREE.MeshBasicMaterial({
+    transparent: true,
+    depthWrite: false,
+    toneMapped: false,
+    map: drawing(
+      96,
+      7 * 96,
+      (g) => {
+        g.fillStyle = '#05261A';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.font = '700 46px Instrument, sans-serif';
+        days.forEach((d, i) => g.fillText(d, 48, 48 + i * 96));
+      },
+      renderer,
+    ),
+  });
+  const dayNames = new THREE.Mesh(new THREE.PlaneGeometry(DAY, 7 * DAY), daysLook);
+  crowd.add(dayNames);
   const star = appPhone(renderer);
   scene.add(star.phone);
 
@@ -609,6 +690,12 @@ function build(renderer, feed, wake) {
       const quiet = p / LAST;
       const now = still ? 0 : t;
       const phone = stacked.matches ? 1 : 0;
+
+      const ease = still ? 1 : 1 - Math.exp(-dt * 9);
+      for (const key of ['now', 'goal']) week[key] += (picked[key] - week[key]) * ease;
+      daysLook.opacity = smooth(0.3, 0.05, Math.abs(p - 1));
+      dayNames.visible = daysLook.opacity > 0;
+      dayNames.position.x = (week.now / 2) * -0.56 - 0.34;
 
       paintSky(p, LAST);
       // Near the end the phones lose their colour too.
@@ -711,7 +798,7 @@ function build(renderer, feed, wake) {
       }
       line.setAttribute('d', d);
       // Not there yet: go on, also when only scrolling moves things.
-      return Math.abs(goal - p) > 0.002;
+      return Math.abs(goal - p) > 0.002 || Math.abs(picked.now - week.now) + Math.abs(picked.goal - week.goal) > 0.01;
     },
   };
 }
@@ -731,6 +818,7 @@ async function show() {
   await inTime(4000, document.fonts.load('400 20px Instrument'), document.fonts.load('700 20px Instrument'), loadPhotos());
   Object.assign(view, build(engine.renderer, await feedPicture(engine.renderer), engine.wake));
   await engine.start();
+  onPick(engine.wake);
   // The picture in the first section looks the same as this first moment, so nobody sees the change.
   document.documentElement.classList.add('live');
   performance.mark('shown');

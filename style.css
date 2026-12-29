@@ -254,6 +254,10 @@ section > div {
 .right {
   justify-content: flex-end;
 }
+/* A link to a section stops with its words in the middle of the screen. */
+section[id] {
+  scroll-margin-top: -25svh;
+}
 .hero {
   min-height: 100vh;
   min-height: 100svh;
@@ -288,6 +292,125 @@ section > div {
 }
 .soon:active {
   transform: scale(0.97);
+}
+.menu {
+  display: flex;
+  gap: clamp(16px, 2.2vw, 32px);
+}
+.menu a {
+  background: var(--bg);
+  box-shadow: 0 0 0 7px var(--bg);
+  border-radius: 4px;
+  text-decoration: none;
+}
+.menu a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 1000px) {
+  .menu {
+    display: none;
+  }
+}
+.step {
+  font-weight: 700;
+  font-size: 16px;
+}
+.step + h2 {
+  margin-top: 6px;
+}
+#sums {
+  max-width: 30em;
+  margin-top: 22px;
+}
+#sums label {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+#sums output {
+  font-weight: 700;
+}
+#sums input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0 0 8px;
+  background: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+#sums input::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--ink) var(--at, 40%), rgb(5 38 26 / 0.25) var(--at, 40%));
+}
+#sums input::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--ink) var(--at, 40%), rgb(5 38 26 / 0.25) var(--at, 40%));
+}
+#sums input::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+#sums input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+.sum {
+  margin-top: 6px;
+}
+.sum b {
+  display: block;
+  font-size: clamp(30px, 3.4vw, 50px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+#sums + .note {
+  margin-top: 12px;
+}
+details {
+  max-width: 34em;
+  border-top: 2px solid var(--ink);
+}
+h2 + details {
+  margin-top: 18px;
+}
+details:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: '+';
+  font-size: 1.4em;
+  line-height: 1;
+}
+[open] > summary::after {
+  content: '\2212';
+}
+details p {
+  padding-bottom: 15px;
 }
 .tell {
   text-decoration: none;
@@ -509,6 +632,9 @@ footer a {
   h2 {
     font-size: calc(clamp(25px, 7.4vw, 46px) * var(--loud, 1));
   }
+  section[id] {
+    scroll-margin-top: 0;
+  }
   section {
     align-items: flex-end;
     min-height: 100svh;
@@ -566,6 +692,26 @@ footer a {
   .note {
     font-size: 15px;
   }
+  /* An answer opens downwards, away from the scene. */
+  #questions {
+    align-items: flex-start;
+    padding-top: 48svh;
+  }
+  #sums {
+    margin-top: 10px;
+  }
+  #sums input {
+    margin-bottom: 0;
+  }
+  .sum {
+    margin-top: 2px;
+  }
+  .step {
+    font-size: 15px;
+  }
+  summary {
+    padding-block: 11px;
+  }
   .faces {
     justify-content: space-between;
     gap: 6px;
@@ -605,6 +751,22 @@ footer a {
   h2 {
     font-size: calc(clamp(23px, 6.8vw, 40px) * var(--loud, 1));
     line-height: 1.4;
+  }
+  #back h2 {
+    font-size: 6.3vw;
+    white-space: nowrap;
+  }
+  #sums {
+    margin-top: 6px;
+  }
+  #sums input {
+    height: 36px;
+  }
+  #sums + .note {
+    margin-top: 6px;
+  }
+  summary {
+    padding-block: 9px;
   }
   dl div {
     padding-block: 7px;
@@ -703,6 +865,35 @@ footer a {
   .won img {
     width: 38px;
     margin: 0 auto 3px;
+  }
+  #sums {
+    margin-top: 6px;
+  }
+  #sums input {
+    height: 30px;
+    margin: 0;
+  }
+  .sum {
+    margin-top: 0;
+  }
+  .sum b {
+    font-size: 24px;
+  }
+  #sums + .note {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+  .step {
+    font-size: 13px;
+  }
+  .step + h2 {
+    margin-top: 0;
+  }
+  summary {
+    padding-block: 6px;
+  }
+  details p {
+    padding-bottom: 8px;
   }
   .faces img {
     width: 38px;

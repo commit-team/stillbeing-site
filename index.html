@@ -42,9 +42,10 @@
     <link rel="modulepreload" href="feed.js" fetchpriority="low" />
     <script type="module" src="main.js"></script>
     <script type="module" src="join.js"></script>
+    <script type="module" src="sums.js"></script>
   </head>
   <body>
-    <a class="skip" href="#pick">Skip to content</a>
+    <a class="skip" href="#back">Skip to content</a>
     <div id="sky"></div>
     <canvas id="gl" aria-hidden="true"></canvas>
 
@@ -81,6 +82,11 @@
       <svg id="line" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
         <path fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" d="M0 20H600" />
       </svg>
+      <nav class="menu" aria-label="Page">
+        <a href="#pick">How it works</a>
+        <a href="#why">Why</a>
+        <a href="#questions">Questions</a>
+      </nav>
       <a class="tell" href="#join">Get notified</a>
     </header>
 
@@ -101,8 +107,25 @@
         </div>
       </section>
 
+      <section id="back">
+        <div>
+          <h2>Get your hours back</h2>
+          <form id="sums">
+            <label for="now">On your phone now <output id="now-is" for="now">5 hours a day</output></label>
+            <input id="now" type="range" min="2" max="10" value="5" />
+            <label for="goal">Your goal <output id="goal-is" for="goal">3 hours a day</output></label>
+            <input id="goal" type="range" min="1" max="9" value="3" />
+            <p class="sum" role="status"><b id="week">14 hours a week</b> <span id="year">That is 30 full days a year.</span></p>
+          </form>
+          <p class="note">
+            A sum from your own numbers, not a promise. <span class="more">We will share real results once we have measured them.</span>
+          </p>
+        </div>
+      </section>
+
       <section id="pick" class="right">
         <div>
+          <p class="step">How it works: step 1 of 3</p>
           <h2>Pick the loud ones</h2>
           <p>Tick the apps that take your time. Those get blocked, and the rest of your phone stays as it is.</p>
           <p>Phone calls always work. Nothing is blocked until you start a session.</p>
@@ -111,6 +134,7 @@
 
       <section>
         <div>
+          <p class="step">Step 2 of 3</p>
           <h2>Give them hours</h2>
           <p>Start a session now, for 15 minutes to 3 hours. Or set the times once and it starts by itself.</p>
           <dl>
@@ -136,6 +160,7 @@
 
       <section class="app">
         <div>
+          <p class="step">Step 3 of 3</p>
           <h2>One tap to start</h2>
           <p>Press <b>Block now</b> and your apps are shut. The clock around it shades the hours you blocked today.</p>
           <img
@@ -276,12 +301,62 @@
         </div>
       </section>
 
-      <section>
+      <section id="why">
+        <div>
+          <h2>A feed has no end. Your day does.</h2>
+          <p>Feeds are built to keep going, so stopping is left to you, every time. We think your phone should help you stop.</p>
+          <p>
+            That is why we are building Stillbeing. It has no ads, so more time on your screen earns us nothing.
+            <span class="more">We are building it for India first, in five languages.</span>
+          </p>
+          <p class="note">From the team at Commit Ventures LLC</p>
+        </div>
+      </section>
+
+      <section class="right">
         <div>
           <h2>It stays with you</h2>
           <p>Which apps you use, for how long, and which you block stays on your phone.</p>
           <p>We never collect the websites you visit, your messages, your photos or what you type. No ads, and we do not sell your data.</p>
           <p>Your account keeps your goal, streak, XP, trophies and settings, so they come back on a new phone. Delete it any time.</p>
+        </div>
+      </section>
+
+      <section id="questions">
+        <div>
+          <h2>Good questions</h2>
+          <details name="q">
+            <summary>When can I get it?</summary>
+            <p>
+              It is coming soon to Android and iPhone. <a href="#join">Leave your email</a> and we will write to you once, when it is ready.
+            </p>
+          </details>
+          <details name="q">
+            <summary>Will I miss phone calls?</summary>
+            <p>No. Phone calls always work, in Soft and in Beast mode.</p>
+          </details>
+          <details name="q">
+            <summary>Can I still open a blocked app?</summary>
+            <p>In Soft, yes: you wait, then it asks if you still want to. In Beast mode, not until the timer ends.</p>
+          </details>
+          <details name="q">
+            <summary>Is it the same on iPhone and Android?</summary>
+            <p>
+              Mostly. Blocking only Reels or Shorts, and alerts to a partner, are on Android only. In groups, iPhones share focus time
+              instead of screen time.
+            </p>
+          </details>
+          <details name="q">
+            <summary>What can my friends see?</summary>
+            <p>Your streak, and your time only if you share it. Never which apps you use.</p>
+          </details>
+          <details name="q">
+            <summary>Do I need an account?</summary>
+            <p>
+              Yes, so your goal, streak and friends come back on a new phone. You can delete it any time. The
+              <a href="https://commit-team.github.io/stillbeing-site/privacy/">privacy policy</a> says what we keep.
+            </p>
+          </details>
         </div>
       </section>
 
