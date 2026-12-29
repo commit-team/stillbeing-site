@@ -1,3 +1,4 @@
+/* global Image */
 // What the phones show: 32 screens of a made-up social feed. No real apps, people or brands.
 import { drawing } from './lib/engine.js';
 
@@ -100,7 +101,10 @@ const SHOTS = {
     g.lineTo(W, H);
     g.lineTo(0, H);
     fill(g, down(g, 400, H, '#57305f', '#1d1236'));
-    for (const [x, y, k] of [[34, 190, 1], [212, 236, 0.72]]) {
+    for (const [x, y, k] of [
+      [34, 190, 1],
+      [212, 236, 0.72],
+    ]) {
       g.strokeStyle = '#1a1030';
       g.lineWidth = 9 * k;
       g.lineCap = 'round';
@@ -113,7 +117,12 @@ const SHOTS = {
         g.lineWidth = 7 * k;
         g.beginPath();
         g.moveTo(x, y);
-        g.quadraticCurveTo(x + Math.cos(a) * 44 * k, y + Math.sin(a) * 30 * k - 24 * k, x + Math.cos(a) * 78 * k, y + Math.sin(a) * 46 * k + 16 * k);
+        g.quadraticCurveTo(
+          x + Math.cos(a) * 44 * k,
+          y + Math.sin(a) * 30 * k - 24 * k,
+          x + Math.cos(a) * 78 * k,
+          y + Math.sin(a) * 46 * k + 16 * k,
+        );
         g.stroke();
       }
     }
@@ -125,18 +134,71 @@ const SHOTS = {
       pts.forEach(([x, h], i) => {
         if (h < 80) return;
         const n = pts[i + 1] ?? [x + 60, 0];
-        poly(g, [[x, y - h], [x + (n[0] - x) * 0.55, y - h + (h - n[1]) * 0.55], [x + 10, y - h * 0.62], [x + 2, y - h * 0.7], [x - 16, y - h * 0.58], [x - 24, y - h * 0.72]], light);
+        poly(
+          g,
+          [
+            [x, y - h],
+            [x + (n[0] - x) * 0.55, y - h + (h - n[1]) * 0.55],
+            [x + 10, y - h * 0.62],
+            [x + 2, y - h * 0.7],
+            [x - 16, y - h * 0.58],
+            [x - 24, y - h * 0.72],
+          ],
+          light,
+        );
       });
     };
-    range(300, '#7f9cc0', '#f4f9ff', [[-10, 40], [44, 124], [92, 60], [150, 168], [208, 70], [250, 118], [270, 60]]);
-    range(312, '#476a93', '#e7f1fb', [[-10, 90], [30, 40], [86, 96], [130, 30], [196, 92], [266, 24]]);
+    range(300, '#7f9cc0', '#f4f9ff', [
+      [-10, 40],
+      [44, 124],
+      [92, 60],
+      [150, 168],
+      [208, 70],
+      [250, 118],
+      [270, 60],
+    ]);
+    range(312, '#476a93', '#e7f1fb', [
+      [-10, 90],
+      [30, 40],
+      [86, 96],
+      [130, 30],
+      [196, 92],
+      [266, 24],
+    ]);
     g.fillStyle = '#1f4d3f';
-    for (let i = 0; i < 34; i++) poly(g, [[i * 8 - 8, 318], [i * 8, 280 - ((i * 37) % 22)], [i * 8 + 8, 318]], i % 2 ? '#1f4d3f' : '#28604c');
+    for (let i = 0; i < 34; i++)
+      poly(
+        g,
+        [
+          [i * 8 - 8, 318],
+          [i * 8, 280 - ((i * 37) % 22)],
+          [i * 8 + 8, 318],
+        ],
+        i % 2 ? '#1f4d3f' : '#28604c',
+      );
     g.fillStyle = down(g, 314, H, '#4aa3c4', '#1c6b96', '#0d3d63');
     g.fillRect(0, 314, W, 200);
     for (let i = 0; i < 26; i++) box(g, (i * 71) % 230, 326 + i * 7, 26 + ((i * 13) % 30), 2, 1, 'rgba(255,255,255,.28)');
-    poly(g, [[78, 404], [178, 404], [160, 424], [96, 424]], '#c8432f');
-    poly(g, [[78, 404], [178, 404], [174, 410], [82, 410]], '#f0785c');
+    poly(
+      g,
+      [
+        [78, 404],
+        [178, 404],
+        [160, 424],
+        [96, 424],
+      ],
+      '#c8432f',
+    );
+    poly(
+      g,
+      [
+        [78, 404],
+        [178, 404],
+        [174, 410],
+        [82, 410],
+      ],
+      '#f0785c',
+    );
     disc(g, 126, 372, 9, '#d99a72');
     box(g, 113, 380, 26, 26, 9, '#ffc93d');
   },
@@ -149,25 +211,72 @@ const SHOTS = {
       const x = i * 23 - 14;
       g.fillStyle = down(g, 430 - h, 430, '#1a1740', '#0d0b26');
       g.fillRect(x, 430 - h, w, h + 90);
-      for (let y = 438 - h; y < 420; y += 11) for (let q = x + 5; q < x + w - 5; q += 8) if (r() > 0.48) box(g, q, y, 4, 6, 0.5, r() > 0.3 ? '#ffd98a' : '#8fd7ff');
+      for (let y = 438 - h; y < 420; y += 11)
+        for (let q = x + 5; q < x + w - 5; q += 8) if (r() > 0.48) box(g, q, y, 4, 6, 0.5, r() > 0.3 ? '#ffd98a' : '#8fd7ff');
     }
     g.fillStyle = down(g, 400, H, '#191436', '#07060f');
     g.fillRect(0, 418, W, 100);
-    for (let i = 0; i < 26; i++) glow(g, r() * W, 396 + r() * 100, 9 + r() * 17, ['255,90,110', '255,206,110', '110,190,255', '255,120,220'][i % 4], 0.75);
+    for (let i = 0; i < 26; i++)
+      glow(g, r() * W, 396 + r() * 100, 9 + r() * 17, ['255,90,110', '255,206,110', '110,190,255', '255,120,220'][i % 4], 0.75);
   },
   cat(g) {
     sky(g, '#f7c7a8', '#efa386', '#b96a63');
     glow(g, 40, 90, 170, '255,244,214', 0.9);
     oval(g, 128, 470, 118, 130, ball(g, 110, 410, 150, '#f3a550', '#d97a2c'));
-    poly(g, [[46, 236], [54, 130], [122, 196]], '#e28a38');
-    poly(g, [[210, 236], [202, 130], [134, 196]], '#e28a38');
-    poly(g, [[62, 212], [66, 156], [104, 196]], '#f7b9a4');
-    poly(g, [[194, 212], [190, 156], [152, 196]], '#f7b9a4');
+    poly(
+      g,
+      [
+        [46, 236],
+        [54, 130],
+        [122, 196],
+      ],
+      '#e28a38',
+    );
+    poly(
+      g,
+      [
+        [210, 236],
+        [202, 130],
+        [134, 196],
+      ],
+      '#e28a38',
+    );
+    poly(
+      g,
+      [
+        [62, 212],
+        [66, 156],
+        [104, 196],
+      ],
+      '#f7b9a4',
+    );
+    poly(
+      g,
+      [
+        [194, 212],
+        [190, 156],
+        [152, 196],
+      ],
+      '#f7b9a4',
+    );
     oval(g, 128, 270, 92, 80, ball(g, 108, 240, 120, '#ffbf6c', '#f3a550', '#dc7f30'));
     g.strokeStyle = '#c26420';
     g.lineCap = 'round';
     g.lineWidth = 8;
-    for (const [a, b, c, d] of [[128, 196, 128, 226], [106, 200, 110, 224], [150, 200, 146, 224], [40, 266, 62, 270], [42, 290, 64, 288], [216, 266, 194, 270], [214, 290, 192, 288]]) (g.beginPath(), g.moveTo(a, b), g.lineTo(c, d), g.stroke());
+    for (const [a, b, c, d] of [
+      [128, 196, 128, 226],
+      [106, 200, 110, 224],
+      [150, 200, 146, 224],
+      [40, 266, 62, 270],
+      [42, 290, 64, 288],
+      [216, 266, 194, 270],
+      [214, 290, 192, 288],
+    ]) {
+      g.beginPath();
+      g.moveTo(a, b);
+      g.lineTo(c, d);
+      g.stroke();
+    }
     oval(g, 128, 312, 44, 30, '#fff1dc');
     for (const x of [92, 164]) {
       oval(g, x, 266, 21, 22, '#3b2412');
@@ -175,7 +284,15 @@ const SHOTS = {
       oval(g, x, 266, 9, 16, '#140c08');
       disc(g, x - 5, 257, 5, '#fff');
     }
-    poly(g, [[118, 294], [138, 294], [128, 305]], '#e2737a');
+    poly(
+      g,
+      [
+        [118, 294],
+        [138, 294],
+        [128, 305],
+      ],
+      '#e2737a',
+    );
     g.strokeStyle = '#6b3a20';
     g.lineWidth = 3;
     g.beginPath();
@@ -185,7 +302,13 @@ const SHOTS = {
     g.stroke();
     g.strokeStyle = 'rgba(255,255,255,.9)';
     g.lineWidth = 2;
-    for (const s of [-1, 1]) for (const n of [-1, 0, 1]) (g.beginPath(), g.moveTo(128 + s * 36, 308 + n * 7), g.lineTo(128 + s * 104, 304 + n * 20), g.stroke());
+    for (const s of [-1, 1])
+      for (const n of [-1, 0, 1]) {
+        g.beginPath();
+        g.moveTo(128 + s * 36, 308 + n * 7);
+        g.lineTo(128 + s * 104, 304 + n * 20);
+        g.stroke();
+      }
   },
   dog(g) {
     sky(g, '#7ccaf5', '#c4ecff', '#8fd06b', '#4c9a3e');
@@ -226,14 +349,37 @@ const SHOTS = {
       disc(g, x + 1.5, y + 2.5, 17, 'rgba(110,30,10,.4)');
       disc(g, x, y, 16.5, ball(g, x - 5, y - 6, 24, '#e2553c', '#a92a1c'));
     }
-    for (let i = 0; i < 9; i++) oval(g, 128 + Math.cos(i * 1.7 + 1) * (24 + i * 6), 256 + Math.sin(i * 1.7 + 1) * (24 + i * 6), 14, 7, i % 2 ? '#3f8f3a' : '#55a848', i);
+    for (let i = 0; i < 9; i++)
+      oval(
+        g,
+        128 + Math.cos(i * 1.7 + 1) * (24 + i * 6),
+        256 + Math.sin(i * 1.7 + 1) * (24 + i * 6),
+        14,
+        7,
+        i % 2 ? '#3f8f3a' : '#55a848',
+        i,
+      );
     g.strokeStyle = 'rgba(120,60,20,.55)';
     g.lineWidth = 3;
-    for (let i = 0; i < 4; i++) (g.beginPath(), g.moveTo(128 - Math.cos(i * 0.785) * 118, 256 - Math.sin(i * 0.785) * 118), g.lineTo(128 + Math.cos(i * 0.785) * 118, 256 + Math.sin(i * 0.785) * 118), g.stroke());
+    for (let i = 0; i < 4; i++) {
+      g.beginPath();
+      g.moveTo(128 - Math.cos(i * 0.785) * 118, 256 - Math.sin(i * 0.785) * 118);
+      g.lineTo(128 + Math.cos(i * 0.785) * 118, 256 + Math.sin(i * 0.785) * 118);
+      g.stroke();
+    }
   },
   coffee(g) {
     sky(g, '#f4e6d6', '#ead4bd', '#d9b99a');
-    poly(g, [[0, 90], [256, 20], [256, 56], [0, 130]], 'rgba(255,255,255,.55)');
+    poly(
+      g,
+      [
+        [0, 90],
+        [256, 20],
+        [256, 56],
+        [0, 130],
+      ],
+      'rgba(255,255,255,.55)',
+    );
     box(g, 150, 60, 130, 120, 6, '#fff');
     for (let i = 0; i < 6; i++) box(g, 164, 78 + i * 15, 80, 4, 2, '#cfc3b7');
     disc(g, 122, 282, 114, 'rgba(90,50,20,.22)');
@@ -249,7 +395,12 @@ const SHOTS = {
       g.bezierCurveTo(118 + 34 * k, 270 - 58 * k, 118 + 78 * k, 270 - 4 * k, 118, 270 + 48 * k);
       fill(g, i % 2 ? '#b67a48' : '#fff3df');
     }
-    for (const [x, y, t] of [[42, 420, 0.4], [72, 440, 1.2], [56, 456, 2]]) oval(g, x, y, 13, 9, '#5d3219', t);
+    for (const [x, y, t] of [
+      [42, 420, 0.4],
+      [72, 440, 1.2],
+      [56, 456, 2],
+    ])
+      oval(g, x, y, 13, 9, '#5d3219', t);
   },
   dance(g) {
     sky(g, '#24104f', '#5a1c8c', '#b52a92');
@@ -307,7 +458,12 @@ const SHOTS = {
   },
   concert(g) {
     sky(g, '#120a3a', '#3b1173', '#b01f84', '#ff5d6c');
-    for (const [x, a, c] of [[40, -0.3, '110,190,255'], [100, 0.12, '255,120,220'], [160, -0.14, '255,220,130'], [220, 0.32, '120,255,210']]) {
+    for (const [x, a, c] of [
+      [40, -0.3, '110,190,255'],
+      [100, 0.12, '255,120,220'],
+      [160, -0.14, '255,220,130'],
+      [220, 0.32, '120,255,210'],
+    ]) {
       g.save();
       g.translate(x, 20);
       g.rotate(a);
@@ -343,7 +499,10 @@ const SHOTS = {
   },
   football(g) {
     sky(g, '#0f2f57', '#2c6ea3', '#2c6ea3');
-    for (const x of [50, 206]) (glow(g, x, 80, 90, '255,255,235', 0.95), box(g, x - 22, 68, 44, 20, 4, '#fff'));
+    for (const x of [50, 206]) {
+      glow(g, x, 80, 90, '255,255,235', 0.95);
+      box(g, x - 22, 68, 44, 20, 4, '#fff');
+    }
     const r = dice(3);
     for (let i = 0; i < 300; i++) disc(g, r() * W, 160 + r() * 70, 3, ['#e8584f', '#f3f0e6', '#ffc94d', '#5a87c9', '#2b3c63'][i % 5]);
     for (let i = 0; i < 7; i++) {
@@ -354,10 +513,22 @@ const SHOTS = {
     g.lineWidth = 5;
     g.strokeRect(58, 172, 140, 74);
     g.lineWidth = 1;
-    for (let i = 1; i < 14; i++) (g.beginPath(), g.moveTo(58 + i * 10, 172), g.lineTo(58 + i * 10, 246), g.moveTo(58, 172 + i * 5.3), g.lineTo(198, 172 + i * 5.3), g.stroke());
+    for (let i = 1; i < 14; i++) {
+      g.beginPath();
+      g.moveTo(58 + i * 10, 172);
+      g.lineTo(58 + i * 10, 246);
+      g.moveTo(58, 172 + i * 5.3);
+      g.lineTo(198, 172 + i * 5.3);
+      g.stroke();
+    }
     oval(g, 132, 432, 60, 11, 'rgba(0,50,10,.4)');
     disc(g, 128, 372, 57, ball(g, 108, 348, 84, '#ffffff', '#f1f3f6', '#a9b2bf'));
-    const five = (x, y, k, t) => poly(g, Array.from({ length: 5 }, (_, i) => [x + Math.sin((i / 5) * TAU + t) * k, y - Math.cos((i / 5) * TAU + t) * k]), '#1b2230');
+    const five = (x, y, k, t) =>
+      poly(
+        g,
+        Array.from({ length: 5 }, (_, i) => [x + Math.sin((i / 5) * TAU + t) * k, y - Math.cos((i / 5) * TAU + t) * k]),
+        '#1b2230',
+      );
     g.save();
     g.beginPath();
     g.arc(128, 372, 57, 0, TAU);
@@ -369,11 +540,42 @@ const SHOTS = {
   car(g) {
     sky(g, '#1f2a63', '#8b4a92', '#ff8b6b', '#ffcf8a');
     glow(g, 128, 268, 120, '255,240,190', 0.95);
-    poly(g, [[0, 290], [52, 236], [110, 282], [170, 226], [256, 288], [256, 330], [0, 330]], '#5b3a78');
+    poly(
+      g,
+      [
+        [0, 290],
+        [52, 236],
+        [110, 282],
+        [170, 226],
+        [256, 288],
+        [256, 330],
+        [0, 330],
+      ],
+      '#5b3a78',
+    );
     g.fillStyle = '#3c2a50';
     g.fillRect(0, 300, W, 220);
-    poly(g, [[108, 300], [148, 300], [300, H], [-44, H]], '#2a2838');
-    for (let i = 0; i < 5; i++) poly(g, [[127 - i, 306 + i * i * 9], [129 + i, 306 + i * i * 9], [131 + i * 2, 318 + i * i * 12], [125 - i * 2, 318 + i * i * 12]], '#ffe3a1');
+    poly(
+      g,
+      [
+        [108, 300],
+        [148, 300],
+        [300, H],
+        [-44, H],
+      ],
+      '#2a2838',
+    );
+    for (let i = 0; i < 5; i++)
+      poly(
+        g,
+        [
+          [127 - i, 306 + i * i * 9],
+          [129 + i, 306 + i * i * 9],
+          [131 + i * 2, 318 + i * i * 12],
+          [125 - i * 2, 318 + i * i * 12],
+        ],
+        '#ffe3a1',
+      );
     oval(g, 128, 446, 98, 14, 'rgba(0,0,0,.45)');
     g.beginPath();
     g.moveTo(66, 372);
@@ -381,7 +583,16 @@ const SHOTS = {
     g.quadraticCurveTo(128, 318, 170, 328);
     g.lineTo(190, 372);
     fill(g, down(g, 320, 372, '#ff6a52', '#c92f35'));
-    poly(g, [[78, 368], [92, 336], [164, 336], [178, 368]], down(g, 336, 368, '#ffc59a', '#51365f'));
+    poly(
+      g,
+      [
+        [78, 368],
+        [92, 336],
+        [164, 336],
+        [178, 368],
+      ],
+      down(g, 336, 368, '#ffc59a', '#51365f'),
+    );
     box(g, 38, 366, 180, 66, 20, down(g, 366, 432, '#ff5648', '#a81f2d'));
     box(g, 48, 426, 30, 24, 7, '#14121c');
     box(g, 178, 426, 30, 24, 7, '#14121c');
@@ -399,7 +610,10 @@ const SHOTS = {
     box(g, 48, 300, 160, 112, 14, down(g, 300, 412, '#f9b6c6', '#e8829d'));
     box(g, 48, 346, 160, 12, 0, '#fff5e8');
     box(g, 72, 222, 112, 84, 12, down(g, 222, 306, '#fff7ea', '#f3dcc0'));
-    for (const [x, y, w, n] of [[48, 298, 160, 8], [72, 220, 112, 6]])
+    for (const [x, y, w, n] of [
+      [48, 298, 160, 8],
+      [72, 220, 112, 6],
+    ])
       for (let i = 0; i < n; i++) box(g, x + (i * w) / n, y, w / n + 1, 24 + ((i * 17) % 22), 10, y > 250 ? '#7a3f2a' : '#ff8fa8');
     for (let i = 0; i < 5; i++) {
       box(g, 85 + i * 20, 186, 7, 36, 2, ['#5a8dff', '#ffd257', '#ff6f91', '#54c7a0', '#a77bff'][i]);
@@ -409,10 +623,45 @@ const SHOTS = {
   },
   game(g) {
     sky(g, '#43c3ff', '#a5e8ff', '#ffe9b0', '#ffe9b0');
-    for (const [x, y, k] of [[50, 110, 1], [196, 150, 0.8]]) for (const d of [-26, 0, 26]) disc(g, x + d * k, y - (d ? 0 : 10), 21 * k, '#fff');
-    poly(g, [[0, 250], [60, 210], [130, 246], [200, 200], [256, 240], [256, 300], [0, 300]], '#6fcf74');
-    poly(g, [[78, 262], [178, 262], [330, H], [-74, H]], '#c98d5a');
-    for (const k of [-1, 1]) poly(g, [[128 + k * 16, 262], [128 + k * 18, 262], [128 + k * 78, H], [128 + k * 68, H]], '#8f5d38');
+    for (const [x, y, k] of [
+      [50, 110, 1],
+      [196, 150, 0.8],
+    ])
+      for (const d of [-26, 0, 26]) disc(g, x + d * k, y - (d ? 0 : 10), 21 * k, '#fff');
+    poly(
+      g,
+      [
+        [0, 250],
+        [60, 210],
+        [130, 246],
+        [200, 200],
+        [256, 240],
+        [256, 300],
+        [0, 300],
+      ],
+      '#6fcf74',
+    );
+    poly(
+      g,
+      [
+        [78, 262],
+        [178, 262],
+        [330, H],
+        [-74, H],
+      ],
+      '#c98d5a',
+    );
+    for (const k of [-1, 1])
+      poly(
+        g,
+        [
+          [128 + k * 16, 262],
+          [128 + k * 18, 262],
+          [128 + k * 78, H],
+          [128 + k * 68, H],
+        ],
+        '#8f5d38',
+      );
     for (let i = 0; i < 6; i++) {
       const q = 0.4 + i * 0.14;
       disc(g, 128 - 25 - i * i * 1.7, 278 + i * i * 6.4, 8 * q + 3, '#d88a12');
@@ -458,7 +707,12 @@ const SHOTS = {
     g.strokeStyle = '#26304a';
     g.lineWidth = 5;
     g.lineCap = 'round';
-    for (let i = 0; i < 4; i++) (g.beginPath(), g.moveTo(-34 + i * 15, -36 + i * 11), g.lineTo(-14 + i * 15, -46 + i * 12), g.stroke());
+    for (let i = 0; i < 4; i++) {
+      g.beginPath();
+      g.moveTo(-34 + i * 15, -36 + i * 11);
+      g.lineTo(-14 + i * 15, -46 + i * 12);
+      g.stroke();
+    }
     box(g, -102, 44, 206, 24, 12, '#fff');
     box(g, -102, 58, 206, 11, 5, '#26304a');
     g.restore();
@@ -469,20 +723,25 @@ const SHOTS = {
 const PHOTOS = { selfie: ['dinner', 0.38], friends: ['friends', 0.41], shoe: ['shopping', 0.21] };
 const photos = {};
 /** Fills the screen from `y0`, `tall` high, and keeps the faces in view. */
-const shoot = (name) => (g, y0 = 0, tall = H) => {
-  const img = photos[name];
-  if (!img) return SHOTS[name](g);
-  const k = Math.max(W / img.width, tall / img.height);
-  const high = img.height * k;
-  const y = Math.min(0, Math.max(tall - high, tall * 0.4 - high * PHOTOS[name][1]));
-  g.drawImage(img, (W - img.width * k) / 2, y0 + y, img.width * k, high);
-};
+const shoot =
+  (name) =>
+  (g, y0 = 0, tall = H) => {
+    const img = photos[name];
+    if (!img) return SHOTS[name](g);
+    const k = Math.max(W / img.width, tall / img.height);
+    const high = img.height * k;
+    const y = Math.min(0, Math.max(tall - high, tall * 0.4 - high * PHOTOS[name][1]));
+    g.drawImage(img, (W - img.width * k) / 2, y0 + y, img.width * k, high);
+  };
 export const loadPhotos = () =>
   Promise.all(
     Object.entries(PHOTOS).map(async ([name, [file]]) => {
       const img = new Image();
       img.src = `img/feed/${file}.jpg`;
-      await img.decode().then(() => (photos[name] = img), () => {});
+      await img.decode().then(
+        () => (photos[name] = img),
+        () => {},
+      );
     }),
   );
 
@@ -532,7 +791,12 @@ function bubble(g, x, y, k, c, line) {
 }
 function send(g, x, y, k, c, line) {
   g.beginPath();
-  [[-12, -9], [13, -10], [-1, 13], [-3, 1]].forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](x + a * k, y + b * k));
+  [
+    [-12, -9],
+    [13, -10],
+    [-1, 13],
+    [-3, 1],
+  ].forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](x + a * k, y + b * k));
   g.closePath();
   if (!line) return fill(g, c);
   g.strokeStyle = c;
@@ -556,7 +820,11 @@ const someone = (g, x, y, c) => {
   g.arc(x, y + 12, 10, Math.PI, 0);
   fill(g, c);
 };
-const say = (g, text, x, y, size, c, weight = 700) => ((g.font = `${weight} ${size}px Instrument, sans-serif`), (g.fillStyle = c), g.fillText(text, x, y));
+const say = (g, text, x, y, size, c, weight = 700) => (
+  (g.font = `${weight} ${size}px Instrument, sans-serif`),
+  (g.fillStyle = c),
+  g.fillText(text, x, y)
+);
 
 /** The four kinds of screen. */
 const KINDS = {
@@ -575,7 +843,17 @@ const KINDS = {
     box(g, 229, 239, 2, 8, 1, '#fff');
     heart(g, 230, 280, 1.15, n % 3 ? '#fff' : '#ff3158');
     bubble(g, 230, 320, 1.1, '#fff');
-    poly(g, [[222, 346], [238, 346], [238, 368], [230, 361], [222, 368]], n % 2 ? '#ffd23f' : '#fff');
+    poly(
+      g,
+      [
+        [222, 346],
+        [238, 346],
+        [238, 368],
+        [230, 361],
+        [222, 368],
+      ],
+      n % 2 ? '#ffd23f' : '#fff',
+    );
     send(g, 230, 394, 0.95, '#fff');
     disc(g, 230, 434, 14, '#15151c');
     disc(g, 230, 434, 6, FACES[(n + 2) % 6]);
@@ -584,7 +862,19 @@ const KINDS = {
     g.fillStyle = '#000';
     g.fillRect(0, 464, W, 48);
     box(g, 0, 463, 50 + ((n * 47) % 150), 2.5, 0, '#fff');
-    poly(g, [[14, 486], [26, 475], [38, 486], [34, 486], [34, 497], [18, 497], [18, 486]], '#fff');
+    poly(
+      g,
+      [
+        [14, 486],
+        [26, 475],
+        [38, 486],
+        [34, 486],
+        [34, 497],
+        [18, 497],
+        [18, 486],
+      ],
+      '#fff',
+    );
     glass(g, 78, 484, '#9a9aa2');
     box(g, 108, 475, 40, 23, 7, '#fff');
     box(g, 122, 485.5, 12, 2.5, 1, '#000');
@@ -612,12 +902,30 @@ const KINDS = {
     g.lineWidth = 2.6;
     g.lineJoin = 'round';
     g.beginPath();
-    [[222, 404], [238, 404], [238, 426], [230, 418], [222, 426]].forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x, y));
+    [
+      [222, 404],
+      [238, 404],
+      [238, 426],
+      [230, 418],
+      [222, 426],
+    ].forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x, y));
     g.closePath();
     g.stroke();
     say(g, words, 14, 453, 18, '#20242c');
     box(g, 0, 468, W, 1.5, 0, '#e3e6ea');
-    poly(g, [[16, 489], [28, 478], [40, 489], [36, 489], [36, 500], [20, 500], [20, 489]], '#20242c');
+    poly(
+      g,
+      [
+        [16, 489],
+        [28, 478],
+        [40, 489],
+        [36, 489],
+        [36, 500],
+        [20, 500],
+        [20, 489],
+      ],
+      '#20242c',
+    );
     glass(g, 77, 487, '#20242c');
     g.strokeStyle = '#20242c';
     g.beginPath();
@@ -630,7 +938,15 @@ const KINDS = {
     g.beginPath();
     g.roundRect(168, 478, 22, 22, 6);
     g.stroke();
-    poly(g, [[176, 484], [176, 494], [184, 489]], '#20242c');
+    poly(
+      g,
+      [
+        [176, 484],
+        [176, 494],
+        [184, 489],
+      ],
+      '#20242c',
+    );
     avatar(g, 230, 489, 11, n + 4);
   },
   // A picture sent to a friend, with a strip of words across it.
@@ -676,35 +992,65 @@ const KINDS = {
       avatar(g, 27, 392 + i * 32, 11, n + i + 1);
       box(g, 46, 380 + i * 32, 70 + ((n * 31 + i * 43) % 60), 23, 11, 'rgba(255,255,255,.88)');
     }
-    for (let i = 0; i < 6; i++) heart(g, 222 + Math.sin(i * 1.9 + n) * 15, 476 - i * 42, 1.15 - i * 0.12, ['#ff3158', '#ffc93d', '#ff7ac8'][i % 3]);
+    for (let i = 0; i < 6; i++)
+      heart(g, 222 + Math.sin(i * 1.9 + n) * 15, 476 - i * 42, 1.15 - i * 0.12, ['#ff3158', '#ffc93d', '#ff7ac8'][i % 3]);
   },
 };
 
 // Shot, kind, words. Neighbours differ in both.
 const FEED = [
-  ['beach', 'video', 'wait for it...'], ['cat', 'post', 'monday face'], ['dance', 'video', 'part 1 of 40'], ['pizza', 'story', 'so hungry'],
-  ['selfie', 'live'], ['peaks', 'post', 'take me back'], ['game', 'video', 'one more try'], ['shoe', 'post', 'new drop'],
-  ['concert', 'story', 'last night!!'], ['dog', 'video', 'he said hello'], ['coffee', 'post', 'slow morning'], ['city', 'video', 'POV: 2 AM'],
-  ['friends', 'story', 'miss you all'], ['football', 'video', 'watch till the end'], ['cake', 'post', 'best day ever'], ['car', 'video', 'just one more'],
-  ['selfie', 'post', 'golden hour'], ['pizza', 'video', '3 step dinner'], ['cat', 'live'], ['beach', 'post', 'no filter'],
-  ['football', 'story', 'what a goal'], ['dance', 'live'], ['dog', 'post', 'good boy'], ['concert', 'video', 'sound on'],
-  ['shoe', 'video', 'link below'], ['friends', 'post', 'my people'], ['peaks', 'video', 'keep scrolling'], ['cake', 'story', 'make a wish'],
-  ['car', 'post', 'night drive'], ['coffee', 'video', 'you need this'], ['city', 'story', 'still awake'], ['game', 'live'],
+  ['beach', 'video', 'wait for it...'],
+  ['cat', 'post', 'monday face'],
+  ['dance', 'video', 'part 1 of 40'],
+  ['pizza', 'story', 'so hungry'],
+  ['selfie', 'live'],
+  ['peaks', 'post', 'take me back'],
+  ['game', 'video', 'one more try'],
+  ['shoe', 'post', 'new drop'],
+  ['concert', 'story', 'last night!!'],
+  ['dog', 'video', 'he said hello'],
+  ['coffee', 'post', 'slow morning'],
+  ['city', 'video', 'POV: 2 AM'],
+  ['friends', 'story', 'miss you all'],
+  ['football', 'video', 'watch till the end'],
+  ['cake', 'post', 'best day ever'],
+  ['car', 'video', 'just one more'],
+  ['selfie', 'post', 'golden hour'],
+  ['pizza', 'video', '3 step dinner'],
+  ['cat', 'live'],
+  ['beach', 'post', 'no filter'],
+  ['football', 'story', 'what a goal'],
+  ['dance', 'live'],
+  ['dog', 'post', 'good boy'],
+  ['concert', 'video', 'sound on'],
+  ['shoe', 'video', 'link below'],
+  ['friends', 'post', 'my people'],
+  ['peaks', 'video', 'keep scrolling'],
+  ['cake', 'story', 'make a wish'],
+  ['car', 'post', 'night drive'],
+  ['coffee', 'video', 'you need this'],
+  ['city', 'story', 'still awake'],
+  ['game', 'live'],
 ];
 
 /** All 32 screens in one picture, 8 across and 4 down. */
 export function feedPicture(renderer) {
-  return drawing(W * 8, H * 4, (g) => {
-    FEED.forEach(([shot, kind, words], n) => {
-      g.save();
-      g.translate((n % 8) * W, Math.floor(n / 8) * H);
-      g.beginPath();
-      g.rect(0, 0, W, H);
-      g.clip();
-      KINDS[kind](g, shoot(shot), n, words);
-      // The camera in the glass.
-      box(g, 98, 12, 60, 17, 8.5, '#05060a');
-      g.restore();
-    });
-  }, renderer);
+  return drawing(
+    W * 8,
+    H * 4,
+    (g) => {
+      FEED.forEach(([shot, kind, words], n) => {
+        g.save();
+        g.translate((n % 8) * W, Math.floor(n / 8) * H);
+        g.beginPath();
+        g.rect(0, 0, W, H);
+        g.clip();
+        KINDS[kind](g, shoot(shot), n, words);
+        // The camera in the glass.
+        box(g, 98, 12, 60, 17, 8.5, '#05060a');
+        g.restore();
+      });
+    },
+    renderer,
+  );
 }

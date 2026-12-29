@@ -1,3 +1,4 @@
+/* global AbortSignal, console, document, fetch */
 // The "Tell me when it's ready" box. It says it worked only when the server said so.
 const form = document.getElementById('join');
 const { email, website } = form.elements;
@@ -24,10 +25,6 @@ form.addEventListener('submit', async (e) => {
   // People never see this field; only programs fill it in.
   if (website.value) return;
   const { url, key } = form.dataset;
-  if (!url || !key) {
-    say('Sign-ups are not open yet. You can write to support@loopgoer.com.', true);
-    return;
-  }
   button.disabled = true;
   say('Adding you...');
   try {

@@ -1,3 +1,4 @@
+/* global addEventListener, console, document, window */
 // One crowd of phones. It storms at the top of the page and lies still at the end; every section is another way they stand.
 import * as THREE from './lib/three.js';
 import { chapterAt, clamp, createEngine, drawing, mix, roomLight, slab, small, smooth } from './lib/engine.js';
@@ -27,7 +28,13 @@ const blend = new THREE.Color();
 let painted = '';
 function paintSky(p, last) {
   const i = Math.min(last - 1, Math.floor(p));
-  const [top, mid, low] = SKIES[i].map((c, n) => `#${blend.copy(c).lerp(SKIES[i + 1][n], p - i).getHexString()}`);
+  const [top, mid, low] = SKIES[i].map(
+    (c, n) =>
+      `#${blend
+        .copy(c)
+        .lerp(SKIES[i + 1][n], p - i)
+        .getHexString()}`,
+  );
   if (top + mid + low === painted) return;
   painted = top + mid + low;
   const { style, classList } = document.documentElement;
@@ -59,7 +66,13 @@ const RUNS = APPS.reduce((runs, i) => {
 const LEAGUE = APPS.at(-1);
 const STAIR = LEAGUE - 2;
 /** An example group: name and minutes a day. Each phone in a stack is 4 of them. */
-const GROUP = [['Meena', 116], ['Asha', 52], ['You', 80], ['Kiran', 160], ['Ravi', 64]];
+const GROUP = [
+  ['Meena', 116],
+  ['Asha', 52],
+  ['You', 80],
+  ['Kiran', 160],
+  ['Ravi', 64],
+];
 const standing = (n) => (n - (GROUP.length - 1) / 2) * 1.14;
 const FLOOR = -2.3;
 const THICK = 0.102;
@@ -82,7 +95,16 @@ const WAYS = [
     const a = i * 2.399 + t * 0.35 + q * 2.6;
     const r = 1.3 + chance(i, 2) * 2.7;
     const s = (0.62 + chance(i, 3) * 0.42) * smooth(0, 0.12, q) * (1 - smooth(0.84, 1, q)) * (small.matches && i > 84 ? 0 : 1);
-    put(Math.sin(a) * r, (q - 0.5) * high, Math.cos(a) * r, 0.25 * Math.sin(t + i), Math.sin(t * 0.8 + i * 1.3) * 0.95, Math.sin(i * 4.1 + t * 0.7) * 0.5, s, 1);
+    put(
+      Math.sin(a) * r,
+      (q - 0.5) * high,
+      Math.cos(a) * r,
+      0.25 * Math.sin(t + i),
+      Math.sin(t * 0.8 + i * 1.3) * 0.95,
+      Math.sin(i * 4.1 + t * 0.7) * 0.5,
+      s,
+      1,
+    );
   },
   // A wall; the picked ones step out and go dark.
   (i, t) => {
@@ -92,7 +114,16 @@ const WAYS = [
     const rows = Math.ceil(N / wide);
     const picked = (col * 3 + row * 5) % 11 === 0;
     const s = 0.46;
-    put((col - (wide - 1) / 2) * 0.54, (row - (rows - 1) / 2) * -1.02, picked ? 1.15 + Math.sin(t * 0.8 + i) * 0.05 : Math.sin(t * 1.1 + col * 0.5 + row * 0.7) * 0.12, 0, picked ? -0.12 : 0, 0, picked ? s * 1.12 : s, picked ? 0 : 1);
+    put(
+      (col - (wide - 1) / 2) * 0.54,
+      (row - (rows - 1) / 2) * -1.02,
+      picked ? 1.15 + Math.sin(t * 0.8 + i) * 0.05 : Math.sin(t * 1.1 + col * 0.5 + row * 0.7) * 0.12,
+      0,
+      picked ? -0.12 : 0,
+      0,
+      picked ? s * 1.12 : s,
+      picked ? 0 : 1,
+    );
   },
   // A day of 48 half hours. The evening is off.
   (i, t) => {
@@ -137,10 +168,19 @@ const WAYS = [
     const steps = N > 150 ? 13 : 10;
     const top = n === step;
     const lift = Math.sin(t * 0.7 - step * 0.4) * 0.02;
-    put((step - (steps - 1) / 2) * 0.5, -2.3 + n * 0.3 + (top ? lift : 0), i % 2 ? 0.48 : -0.48, -Math.PI / 2, 0, 0, step >= steps ? 0 : 0.46, top ? 1 : 0);
+    put(
+      (step - (steps - 1) / 2) * 0.5,
+      -2.3 + n * 0.3 + (top ? lift : 0),
+      i % 2 ? 0.48 : -0.48,
+      -Math.PI / 2,
+      0,
+      0,
+      step >= steps ? 0 : 0.46,
+      top ? 1 : 0,
+    );
   },
   // A stack for each friend: the more they scroll, the higher it is.
-  (i, t) => {
+  (i) => {
     let n = 0;
     let j = i;
     while (n < GROUP.length && j >= GROUP[n][1] / 4) j -= GROUP[n++][1] / 4;
@@ -150,7 +190,7 @@ const WAYS = [
   },
   whirl(0.5),
   // An arch: two sides that hold each other up.
-  (i, t) => {
+  (i) => {
     const [along, wide] = [10, 5];
     const k = i % along;
     const row = Math.floor(i / along) % wide;
@@ -158,7 +198,16 @@ const WAYS = [
     const a = ((k + 0.5) / along) * Math.PI;
     const r = 2.95 - layer * 0.075;
     const full = Math.floor(N / along / wide);
-    put(-Math.cos(a) * r, FLOOR + Math.sin(a) * r * 1.12, (row - (wide - 1) / 2) * 0.5, -a, -Math.PI / 2, 0, layer >= full ? 0 : 0.46, layer ? 0 : k < along / 2 ? 1 : 0);
+    put(
+      -Math.cos(a) * r,
+      FLOOR + Math.sin(a) * r * 1.12,
+      (row - (wide - 1) / 2) * 0.5,
+      -a,
+      -Math.PI / 2,
+      0,
+      layer >= full ? 0 : 0.46,
+      layer ? 0 : k < along / 2 ? 1 : 0,
+    );
   },
   // Twelve stand in a circle and face each other.
   (i, t) => {
@@ -182,31 +231,82 @@ const WAYS = [
 ];
 /** Where the crowd is and how it is turned: on a computer, then on a phone. x and y in units, then turn x, turn y, size. */
 const PLACES = [
-  [[4.7, 0, 0.1, 0, 1], [0.1, -3.75, 0.1, 0, 0.8]],
-  [[-4.3, -0.4, 0.08, 0.5, 0.72], [0, 2, 0.1, 0.4, 0.46]],
-  [[3.9, 0, -0.62, 0.28, 0.98], [0, 2.5, -0.5, 0.2, 0.56]],
-  [[3.9, -2.95, 0.36, 0.2, 1], [0, -0.2, 0.36, 0.2, 0.58]],
-  [[3.9, -2.95, 0.36, 0.5, 1], [0, -0.2, 0.36, 0.5, 0.58]],
-  [[3.9, -2.95, 0.36, 0.8, 1], [0, -0.2, 0.36, 0.8, 0.58]],
-  [[-3.6, 0, 0.16, 0.66, 1], [0, 2.7, 0.16, 0.62, 0.62]],
-  [[3.9, 0, 0.3, 0.2, 1], [0, 2.7, 0.32, 0.2, 0.6]],
-  [[-3.6, 0.4, 0.42, 0.55, 0.92], [0, 2.9, 0.42, 0.55, 0.58]],
-  [[3.8, 0, 0.2, -0.3, 1], [0, 2.75, 0.2, -0.3, 0.62]],
-  [[-3.9, -2.95, 0.36, -0.2, 1], [0, -0.2, 0.36, 0.2, 0.58]],
-  [[3.9, 0.5, 0.22, -0.42, 1], [0, 2.8, 0.22, -0.42, 0.62]],
-  [[-3.7, 0.5, 0.5, -0.3, 0.95], [0, 3.3, 0.5, 0.3, 0.6]],
-  [[4.3, 0.9, 0.72, -0.34, 0.64], [0, 3.1, 0.8, 0.4, 0.4]],
-  [[0, -1.95, 0.85, 0, 0.68], [0, -1.1, 0.9, 0, 0.62]],
+  [
+    [4.7, 0, 0.1, 0, 1],
+    [0.1, -3.75, 0.1, 0, 0.8],
+  ],
+  [
+    [-4.3, -0.4, 0.08, 0.5, 0.72],
+    [0, 2, 0.1, 0.4, 0.46],
+  ],
+  [
+    [3.9, 0, -0.62, 0.28, 0.98],
+    [0, 2.5, -0.5, 0.2, 0.56],
+  ],
+  [
+    [3.9, -2.95, 0.36, 0.2, 1],
+    [0, -0.2, 0.36, 0.2, 0.58],
+  ],
+  [
+    [3.9, -2.95, 0.36, 0.5, 1],
+    [0, -0.2, 0.36, 0.5, 0.58],
+  ],
+  [
+    [3.9, -2.95, 0.36, 0.8, 1],
+    [0, -0.2, 0.36, 0.8, 0.58],
+  ],
+  [
+    [-3.6, 0, 0.16, 0.66, 1],
+    [0, 2.7, 0.16, 0.62, 0.62],
+  ],
+  [
+    [3.9, 0, 0.3, 0.2, 1],
+    [0, 2.7, 0.32, 0.2, 0.6],
+  ],
+  [
+    [-3.6, 0.4, 0.42, 0.55, 0.92],
+    [0, 2.9, 0.42, 0.55, 0.58],
+  ],
+  [
+    [3.8, 0, 0.2, -0.3, 1],
+    [0, 2.75, 0.2, -0.3, 0.62],
+  ],
+  [
+    [-3.9, -2.95, 0.36, -0.2, 1],
+    [0, -0.2, 0.36, 0.2, 0.58],
+  ],
+  [
+    [3.9, 0.5, 0.22, -0.42, 1],
+    [0, 2.8, 0.22, -0.42, 0.62],
+  ],
+  [
+    [-3.7, 0.5, 0.5, -0.3, 0.95],
+    [0, 3.3, 0.5, 0.3, 0.6],
+  ],
+  [
+    [4.3, 0.9, 0.72, -0.34, 0.64],
+    [0, 3.1, 0.8, 0.4, 0.4],
+  ],
+  [
+    [0, -1.95, 0.85, 0, 0.68],
+    [0, -1.1, 0.9, 0, 0.62],
+  ],
 ];
 
 /** Where the big phone stands: x, y and size, on a computer and on a phone. */
-const STAR = [[3.9, 0.45, 3.2], [0, 1.95, 1.95]];
+const STAR = [
+  [3.9, 0.45, 3.2],
+  [0, 1.95, 1.95],
+];
 
 /** One big phone with the app on it. It turns round once between two screens, and the next one is there when it faces you. */
 function appPhone(renderer) {
   const tall = 1408 / 720;
   const phone = new THREE.Group();
-  const body = new THREE.Mesh(slab(1.07, tall + 0.07, 0.11, 0.15, 0.03, 12), new THREE.MeshStandardMaterial({ color: '#0A2A1E', roughness: 0.28, metalness: 0.55 }));
+  const body = new THREE.Mesh(
+    slab(1.07, tall + 0.07, 0.11, 0.15, 0.03, 12),
+    new THREE.MeshStandardMaterial({ color: '#0A2A1E', roughness: 0.28, metalness: 0.55 }),
+  );
   body.castShadow = true;
   const pane = new THREE.ShapeGeometry(round(1, tall, 0.115), 12);
   const uv = pane.attributes.uv;
@@ -215,11 +315,23 @@ function appPhone(renderer) {
   const screen = new THREE.Mesh(pane, look);
   screen.position.z = 0.0565;
   // Only what the glass reflects.
-  const shine = new THREE.Mesh(pane, new THREE.MeshStandardMaterial({ color: '#000000', roughness: 0.08, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const shine = new THREE.Mesh(
+    pane,
+    new THREE.MeshStandardMaterial({
+      color: '#000000',
+      roughness: 0.08,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
   shine.position.z = 0.058;
   const eye = new THREE.Mesh(new THREE.CircleGeometry(0.022, 24), new THREE.MeshBasicMaterial({ color: '#04140D', toneMapped: false }));
   eye.position.set(0, tall / 2 - 0.052, 0.0585);
-  const keys = [[0.3, 0.2], [0.02, 0.13]].map(([y, h]) => {
+  const keys = [
+    [0.3, 0.2],
+    [0.02, 0.13],
+  ].map(([y, h]) => {
     const key = new THREE.Mesh(slab(0.03, h, 0.035, 0.012, 0.006, 3), body.material);
     key.position.set(0.537, y, 0);
     return key;
@@ -229,7 +341,10 @@ function appPhone(renderer) {
   phone.add(body, screen, shine, eye, back, ...keys);
   // The logo on its back, from the page's own drawing of it.
   const figure = document.querySelector('#mark g').innerHTML.replaceAll('#006B3E', '#D9F7E8');
-  const logo = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.42).rotateY(Math.PI), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, visible: false }));
+  const logo = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.42, 0.42).rotateY(Math.PI),
+    new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, visible: false }),
+  );
   logo.position.set(0, -0.08, -0.0565);
   phone.add(logo);
 
@@ -240,20 +355,25 @@ function appPhone(renderer) {
     load(wake) {
       if (asked) return;
       asked = true;
-      new THREE.TextureLoader().load(`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="60 60 904 904">${figure}</svg>`)}`, (map) => {
-        map.colorSpace = THREE.SRGBColorSpace;
-        logo.material.map = map;
-        logo.material.visible = true;
-        logo.material.needsUpdate = true;
-        wake();
-      });
-      SHOTS.forEach((src, i) => new THREE.TextureLoader().load(src, (map) => {
-        map.colorSpace = THREE.SRGBColorSpace;
-        map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-        renderer.initTexture(map);
-        pictures[i] = map;
-        wake();
-      }));
+      new THREE.TextureLoader().load(
+        `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="60 60 904 904">${figure}</svg>`)}`,
+        (map) => {
+          map.colorSpace = THREE.SRGBColorSpace;
+          logo.material.map = map;
+          logo.material.visible = true;
+          logo.material.needsUpdate = true;
+          wake();
+        },
+      );
+      SHOTS.forEach((src, i) =>
+        new THREE.TextureLoader().load(src, (map) => {
+          map.colorSpace = THREE.SRGBColorSpace;
+          map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+          renderer.initTexture(map);
+          pictures[i] = map;
+          wake();
+        }),
+      );
     },
     show(i) {
       const map = pictures[i] ?? null;
@@ -271,8 +391,14 @@ function cameras(color) {
   const bump = new THREE.Mesh(slab(0.4, 0.4, 0.07, 0.11, 0.02, 6), new THREE.MeshStandardMaterial({ color, roughness: 0.4 }));
   bump.castShadow = bump.receiveShadow = true;
   back.add(bump);
-  for (const [x, y] of [[-0.085, 0.085], [0.085, -0.085]]) {
-    const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.03, 32).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#05261A', roughness: 0.12, metalness: 0.3 }));
+  for (const [x, y] of [
+    [-0.085, 0.085],
+    [0.085, -0.085],
+  ]) {
+    const lens = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.065, 0.065, 0.03, 32).rotateX(Math.PI / 2),
+      new THREE.MeshStandardMaterial({ color: '#05261A', roughness: 0.12, metalness: 0.3 }),
+    );
     lens.position.set(x, y, -0.045);
     back.add(lens);
   }
@@ -293,7 +419,16 @@ function round(wide, high, q) {
 function build(engine) {
   const { renderer } = engine;
   const scene = new THREE.Scene();
-  scene.environment = roomLight(renderer, [[0, 9, 2, 14, 7, 3.2], [-9, 2, 4, 4, 10, 3], [9, 3, 4, 3, 10, 1.6], [0, 0, 12, 12, 10, 0.8]], [0.6, 0.56, 0.62]);
+  scene.environment = roomLight(
+    renderer,
+    [
+      [0, 9, 2, 14, 7, 3.2],
+      [-9, 2, 4, 4, 10, 3],
+      [9, 3, 4, 3, 10, 1.6],
+      [0, 0, 12, 12, 10, 0.8],
+    ],
+    [0.6, 0.56, 0.62],
+  );
   const cam = new THREE.PerspectiveCamera(32, 1, 1, 80);
   const sunlight = new THREE.DirectionalLight('#ffffff', 2.4);
   sunlight.position.set(-5, 12, 8);
@@ -365,43 +500,62 @@ function build(engine) {
   const names = GROUP.map(([name, min], n) => {
     const best = min === Math.min(...GROUP.map((g) => g[1]));
     const [back, text] = best ? ['#05261A', '#9BE15D'] : name === 'You' ? ['#006B3E', '#FFFFFF'] : ['#FFFFFF', '#05261A'];
-    const map = drawing(320, 176, (g) => {
-      g.fillStyle = back;
-      g.beginPath();
-      g.roundRect(6, 6, 308, 164, 44);
-      g.fill();
-      g.fillStyle = text;
-      g.textAlign = 'center';
-      g.font = '700 58px Instrument, sans-serif';
-      g.fillText(name, 160, 76);
-      g.font = '400 50px Instrument, sans-serif';
-      g.fillText(min < 60 ? `${min}m` : `${Math.floor(min / 60)}h ${String(min % 60).padStart(2, '0')}m`, 160, 138);
-    }, renderer);
+    const map = drawing(
+      320,
+      176,
+      (g) => {
+        g.fillStyle = back;
+        g.beginPath();
+        g.roundRect(6, 6, 308, 164, 44);
+        g.fill();
+        g.fillStyle = text;
+        g.textAlign = 'center';
+        g.font = '700 58px Instrument, sans-serif';
+        g.fillText(name, 160, 76);
+        g.font = '400 50px Instrument, sans-serif';
+        g.fillText(min < 60 ? `${min}m` : `${Math.floor(min / 60)}h ${String(min % 60).padStart(2, '0')}m`, 160, 138);
+      },
+      renderer,
+    );
     const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map, toneMapped: false, depthWrite: false }));
     tag.position.set(standing(n), FLOOR + (min / 4) * THICK + 0.42, 0);
     crowd.add(tag);
     return tag;
   });
   // What a partner gets, over the arch: the app's own words.
-  const alert = new THREE.Sprite(new THREE.SpriteMaterial({ toneMapped: false, depthWrite: false, map: drawing(760, 200, (g) => {
-    g.fillStyle = '#FFFFFF';
-    g.beginPath();
-    g.roundRect(6, 6, 748, 188, 52);
-    g.fill();
-    g.fillStyle = '#006B3E';
-    g.textAlign = 'left';
-    g.font = '700 42px Instrument, sans-serif';
-    g.fillText('Stillbeing', 48, 80);
-    g.fillStyle = '#05261A';
-    g.font = '400 50px Instrument, sans-serif';
-    g.fillText("Asha missed today's goal", 48, 146);
-    g.fillStyle = '#4B6358';
-    g.font = '400 38px Instrument, sans-serif';
-    g.textAlign = 'right';
-    g.fillText('now', 712, 78);
-  }, renderer) }));
+  const alert = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      toneMapped: false,
+      depthWrite: false,
+      map: drawing(
+        760,
+        200,
+        (g) => {
+          g.fillStyle = '#FFFFFF';
+          g.beginPath();
+          g.roundRect(6, 6, 748, 188, 52);
+          g.fill();
+          g.fillStyle = '#006B3E';
+          g.textAlign = 'left';
+          g.font = '700 42px Instrument, sans-serif';
+          g.fillText('Stillbeing', 48, 80);
+          g.fillStyle = '#05261A';
+          g.font = '400 50px Instrument, sans-serif';
+          g.fillText("Asha missed today's goal", 48, 146);
+          g.fillStyle = '#4B6358';
+          g.font = '400 38px Instrument, sans-serif';
+          g.textAlign = 'right';
+          g.fillText('now', 712, 78);
+        },
+        renderer,
+      ),
+    }),
+  );
   crowd.add(alert);
-  document.fonts.load('400 20px Instrument').then(() => document.fonts.load('700 20px Instrument')).then(() => ([...names, alert].forEach((n) => n.material.map.redraw()), engine.wake()));
+  document.fonts
+    .load('400 20px Instrument')
+    .then(() => document.fonts.load('700 20px Instrument'))
+    .then(() => ([...names, alert].forEach((n) => n.material.map.redraw()), engine.wake()));
 
   const crossing = [...new Set(APPS.flatMap((i) => [i - 1, i]))].map((i) => sections[i]).map((s) => s.firstElementChild);
   const star = appPhone(renderer);
@@ -421,7 +575,9 @@ function build(engine) {
   let p = -1;
 
   return {
-    el: document.body.appendChild(Object.assign(document.createElement('div'), { style: 'position:fixed;inset:0;pointer-events:none;visibility:hidden' })),
+    el: document.body.appendChild(
+      Object.assign(document.createElement('div'), { style: 'position:fixed;inset:0;pointer-events:none;visibility:hidden' }),
+    ),
     scene,
     cam,
     exposure: 1,
@@ -462,7 +618,12 @@ function build(engine) {
         star.show(APPS.indexOf(Math.round(at)));
         star.phone.scale.setScalar(s * (0.55 + 0.45 * here));
         star.phone.position.set(x * side, y + (here - 1) * (p < start ? 9 : -9) + Math.sin(now * 0.7) * 0.05, 0);
-        star.phone.rotation.set(0.03 + Math.sin(now * 0.5) * 0.015, -0.3 * side + (at - start) * TAU + Math.sin(now * 0.4) * 0.06, 0.02 * side, 'YXZ');
+        star.phone.rotation.set(
+          0.03 + Math.sin(now * 0.5) * 0.015,
+          -0.3 * side + (at - start) * TAU + Math.sin(now * 0.4) * 0.06,
+          0.02 * side,
+          'YXZ',
+        );
       }
       const ping = smooth(0.25, 0.02, Math.abs(p - LEAGUE - 1));
       alert.visible = ping > 0.01;
