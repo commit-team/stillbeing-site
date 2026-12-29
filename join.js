@@ -34,7 +34,15 @@ form.addEventListener('submit', async (e) => {
       body: JSON.stringify({ address }),
       signal: AbortSignal.timeout(12000),
     });
-    if (!res.ok) throw new Error(`join ${res.status}`);
+    if (!res.ok) {
+      // The database's own code for "too many in the last hour", see join_launch_list.
+      const { code } = await res.json().catch(() => ({}));
+      if (code === '54000') {
+        say('Too many people are signing up right now. Please try again in an hour.', true);
+        return;
+      }
+      throw new Error(`join ${res.status}`);
+    }
     form.classList.add('done');
     say("You're on the list. We'll email you when it's ready.");
     said.focus();
